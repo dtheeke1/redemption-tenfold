@@ -1150,9 +1150,9 @@
     const load = key => cache[key] || (cache[key] = Promise.all(['stencil', 'ink'].map(t => new Promise((res, rej) => {
       const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = rej; im.src = `images/hero/${key}-${t}.jpg`;
     }))));
-    let pausedE = 0, W = 0, H = 0, dpr = 1, idx = 0, cur = null, t0 = 0, last = null, visible = true, running = false, userPainted = false;
+    let prevInk = null, pausedE = 0, W = 0, H = 0, dpr = 1, idx = 0, cur = null, t0 = 0, last = null, visible = true, running = false, userPainted = false;
     // timeline (ms)
-    const T = { draw: 1500, pause: 400, tat: 3800, settle: 800, hold: 2600, out: 700 };
+    const T = { draw: 1600, pause: 300, tat: 3800, settle: 800, hold: 2800, out: 0 };
     const END = T.draw + T.pause + T.tat + T.settle + T.hold + T.out;
     const dotsEl = $('#artDots');
     dotsEl.innerHTML = PIECES.map((p, i) => `<button type="button" aria-label="Show piece ${i + 1}"></button>`).join('');
@@ -1193,6 +1193,7 @@
     async function go(i) {
       idx = (i + PIECES.length) % PIECES.length;
       const p = PIECES[idx];
+      if (cur) prevInk = cur[1];
       try { cur = await load(p.key); } catch (e) { return; }
       load(PIECES[(idx + 1) % PIECES.length].key); // preload next
       mctx.clearRect(0, 0, W, H); last = null; t0 = performance.now();
@@ -1200,18 +1201,21 @@
       $('#artArtist').textContent = p.artist; $('#artStyle').textContent = p.style;
       dots.forEach((d, j) => d.classList.toggle('on', j === idx));
       amb.style.backgroundImage = `url('images/hero/${p.key}-ink.jpg')`; amb.classList.add('on');
-      cv.style.backgroundImage = 'none';
       if (reduceMotion) { ctx.clearRect(0, 0, W, H); cover(ctx, cur[1]); setStage('Finished'); return; }
       if (!running) { running = true; requestAnimationFrame(frame); }
+      requestAnimationFrame(() => { cv.style.backgroundImage = 'none'; });
     }
     function frame(now) {
-      if (!visible || document.hidden) { running = false; pausedE = now - t0; return; }
+      const r = cv.getBoundingClientRect();
+      if (Math.round(r.width * dpr) !== W || Math.round(r.height * dpr) !== H) { if (r.width > 2 && r.height > 2) { size(); mctx.clearRect(0, 0, W, H); last = null; } }
+      if (r.width < 3 || r.height < 3 || r.bottom < 0 || r.top > innerHeight) { t0 += 16; requestAnimationFrame(frame); return; } // not visible yet: hold the timeline
       const e = now - t0, [stencil, ink] = cur;
       ctx.fillStyle = '#070707'; ctx.fillRect(0, 0, W, H);
       const a1 = T.draw, a2 = a1 + T.pause, a3 = a2 + T.tat, a4 = a3 + T.settle, a5 = a4 + T.hold;
       // 1. stencil draws in, top to bottom, with a gold scan line
       if (e < a1) {
         const yy = (e / T.draw) * H;
+        if (prevInk) { ctx.save(); ctx.beginPath(); ctx.rect(0, yy, W, H - yy); ctx.clip(); cover(ctx, prevInk, 1); ctx.restore(); }
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, yy); ctx.clip(); cover(ctx, stencil); ctx.restore();
         const g = ctx.createLinearGradient(0, yy - 30 * dpr, 0, yy); g.addColorStop(0, 'rgba(201,168,76,0)'); g.addColorStop(1, 'rgba(232,192,90,0.55)');
         ctx.fillStyle = g; ctx.fillRect(0, yy - 30 * dpr, W, 30 * dpr);
@@ -1235,8 +1239,7 @@
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
       }
       // 3. fade out to next piece
-      if (e >= a5) { ctx.fillStyle = `rgba(7,7,7,${Math.min(1, (e - a5) / T.out)})`; ctx.fillRect(0, 0, W, H); }
-      if (e >= END) { go(idx + 1); return; }
+      if (e >= END) { running = false; go(idx + 1); return; }
       requestAnimationFrame(frame);
     }
     // visitor can tattoo it themselves
@@ -1248,13 +1251,10 @@
     };
     if (finePointer) { art.classList.add('touchable'); cv.addEventListener('pointermove', paint); } else $('#artHint').classList.add('gone');
     setTimeout(() => $('#artHint').classList.add('gone'), 9000);
-    const vis = new IntersectionObserver(es => es.forEach(en => {
-      visible = en.isIntersecting;
-      if (visible && cur && !running && !reduceMotion) { running = true; t0 = performance.now() - pausedE; requestAnimationFrame(frame); }
-    }), { threshold: 0.05 });
-    vis.observe(art);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && cur && !running && !reduceMotion) { running = true; t0 = performance.now() - pausedE; requestAnimationFrame(frame); } });
-    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); go(idx); }, 200); });
+    // if the page was hidden (tab switched), don't jump ahead when it comes back
+    let hiddenAt = 0;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = performance.now(); else if (hiddenAt) { t0 += performance.now() - hiddenAt; hiddenAt = 0; } });
+    if (reduceMotion) addEventListener('resize', () => { size(); if (cur) { ctx.clearRect(0, 0, W, H); cover(ctx, cur[1]); } });
     size(); go(0);
   })();
 
