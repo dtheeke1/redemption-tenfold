@@ -308,6 +308,10 @@
     /* REVIEWS */
     .reviews { padding: 8rem 5rem; background: var(--black); border-top: 1px solid var(--border); }
     .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+.reviews-meta { text-align: right; }
+    .reviews-score { font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .reviews-count { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+    .review-rec { color: var(--gold); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1.1rem; font-weight: 500; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .review-card { background: var(--panel); padding: 2.75rem 2.5rem; transition: background 0.3s; position: relative; }
     .review-card::before { content: '\201C'; position: absolute; top: 1rem; right: 1.75rem; font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--gold); opacity: 0.18; line-height: 1; }
@@ -466,6 +470,7 @@
       .reel { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 4rem; }
       .reviews { padding: 5rem 1.5rem; }
       .reviews-grid, .reviews-cta { grid-template-columns: 1fr; }
+      .reviews-meta { text-align: left; }
       .reviews-cta > div { padding: 2.5rem 1.75rem; }
       .faq { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2.5rem; }
       .faq-header { position: static; }
@@ -782,6 +787,7 @@
 <section class="reviews" id="reviews">
   <div class="reviews-header reveal">
     <div><p class="eyebrow">Client Reviews</p><h2 class="sec-title">What clients <em>say</em></h2></div>
+    <div class="reviews-meta" id="reviews-meta" hidden><div class="reviews-score" id="reviews-score"></div><div class="reviews-count" id="reviews-count"></div></div>
   </div>
   <div class="reviews-grid" id="reviews-grid" hidden></div>
   <div class="reviews-cta reveal" id="reviews-cta">
@@ -790,7 +796,7 @@
       <p>Read what clients have said about their experience at Redemption TenFold, or sat with us recently? Tell others how it went — it means the world to a local studio.</p>
     </div>
     <div class="actions">
-      <a href="https://www.facebook.com/p/Redemption-TenFold-61557218847633/reviews" target="_blank" rel="noopener" class="btn-solid js-facebook-reviews">Read Facebook Reviews</a>
+      <a href="https://www.facebook.com/profile.php?id=61557218847633&amp;sk=reviews" target="_blank" rel="noopener" class="btn-solid js-facebook-reviews">Read Facebook Reviews</a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Redemption+TenFold+Tattoo+1112+10th+Street+Menominee+MI" target="_blank" rel="noopener" class="btn-gold">Find Us on Google</a>
     </div>
   </div>
@@ -1234,7 +1240,8 @@
       if (ct.instagram) { $$('.js-instagram').forEach(a => a.href = ct.instagram); $('#reel-ig').href = ct.instagram; }
       if (ct.facebook) {
         $$('.js-facebook').forEach(a => a.href = ct.facebook);
-        $$('.js-facebook-reviews').forEach(a => a.href = ct.facebook.replace(/\/$/, '') + '/reviews');
+        const fbId = (ct.facebook.match(/(\d{10,})/) || [])[1];
+        $$('.js-facebook-reviews').forEach(a => a.href = fbId ? `https://www.facebook.com/profile.php?id=${fbId}&sk=reviews` : ct.facebook);
       }
     }
     if (c.hours?.open) {
@@ -1247,9 +1254,15 @@
     // "reviews": [{ "text": "...", "name": "First L.", "source": "Facebook", "stars": 5 }]
     if (Array.isArray(c.reviews) && c.reviews.length) {
       const grid = $('#reviews-grid');
-      grid.innerHTML = c.reviews.slice(0, 6).map((r, i) => `<div class="review-card reveal reveal-delay-${(i % 3) + 1}">${r.stars ? `<div class="review-stars">${'★'.repeat(Math.min(5, +r.stars || 0))}</div>` : ''}<p class="review-text">${esc(r.text)}</p><div class="review-name">${esc(r.name)}</div>${r.source ? `<div class="review-source">${esc(r.source)} Review</div>` : ''}</div>`).join('');
+      grid.innerHTML = c.reviews.slice(0, 6).map((r, i) => `<div class="review-card reveal reveal-delay-${(i % 3) + 1}">${r.stars ? `<div class="review-stars">${'★'.repeat(Math.min(5, +r.stars || 0))}</div>` : '<div class="review-rec">✦ Recommends</div>'}<p class="review-text">${esc(r.text)}</p><div class="review-name">${esc(r.name)}</div>${r.source ? `<div class="review-source">${esc(r.source)} Review</div>` : ''}</div>`).join('');
       grid.hidden = false;
       $('#reviews-cta').style.marginTop = '1px';
+      if (c.reviews_summary) {
+        const m = c.reviews_summary.match(/^(\S+)\s+(.*)$/);
+        $('#reviews-score').textContent = m ? m[1] : c.reviews_summary;
+        $('#reviews-count').textContent = m ? m[2] : '';
+        $('#reviews-meta').hidden = false;
+      }
     }
 
     watchReveals();

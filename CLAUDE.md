@@ -16,7 +16,9 @@ Live site: https://redemptiontenfold.com (GitHub Pages, served from the `main` b
 - Never put made-up reviews or testimonials on the site. Real ones only (see `reviews` below).
 
 ## Optional content.json keys the page understands
-- `reviews`: `[{ "text": "...", "name": "First L.", "source": "Facebook", "stars": 5 }]` — when present, real review cards show in the Reviews section; when absent, a "read our reviews" invite shows instead. (Not editable in the admin yet.)
+- `reviews`: `[{ "text": "...", "name": "First L.", "source": "Facebook", "stars": 5 }]` — when present, real review cards show in the Reviews section; when absent, a "read our reviews" invite shows instead. Leave out `stars` for Facebook reviews (Facebook uses "recommends", not stars) — cards then show "Recommends". (Not editable in the admin yet.)
+- `reviews_summary`: e.g. `"96% recommend · 17 Facebook reviews"` — shown big beside the Reviews heading. Update it from the studio's Facebook Reviews tab when the numbers change.
+- Reviews were copied from the studio's public Facebook Reviews tab (Dec 2026). Shown as first name + last initial. Only use reviews about current artists.
 
 ## Preview → live ("the swap")
 1. Changes are built on a branch (e.g. `redesign-preview`) and shown on a private preview link.
