@@ -9,6 +9,17 @@ Live site: https://redemptiontenfold.com (GitHub Pages, served from the `main` b
 - `images/` — artist photos, headshots, and `studio-reel.mp4` (+ poster) for the "Fresh From the Chair" section.
 - `images/hero/` — the opening-screen animation ("From Stencil to Skin"). Each piece is a pair: `NAME-stencil.jpg` (gold linework on black) + `NAME-ink.jpg` (the real photo), both 900×1200 and cropped identically. The list of pieces, artist names and style labels is the `PIECES` list in `index.html`. Stencils are generated from the photo (edge detection), not drawn by hand.
 
+## Other pages (built for search)
+- `adam-zimmerman/`, `eric-ebbole/` — artist pages; `scar-cover-up-tattoos/` — scar & cover-up page.
+- They are generated from `content.json` by `python3 tools/build_pages.py` (also rewrites `sitemap.xml` and `robots.txt`). Artist pages also re-read `content.json` when they load, so admin edits show without a rebuild — but re-run the script after big content changes so Google sees the new text.
+- Adding a new artist means: a new key in content.json, a new card in index.html, and an entry in `ARTISTS` in the build script.
+- `images/wall/` — small (480px) copies of the opening-screen photo wall, so the first screen loads fast. The list is `WALL_DEFAULT` in index.html.
+
+## SEO notes
+- Business details for Google (address, hours, map location, areas served, artists) are in the JSON-LD block at the top of index.html. Keep them identical to Google Business Profile, Facebook, Yelp and Vagaro (same name, address, phone).
+- Target searches: tattoo shop Menominee MI (already #1), Marinette WI (across the bridge), artist names, scar/cover-up tattoos.
+- Don't add review stars to the structured data — Google ignores self-published ratings on a business's own site.
+
 ## Rules
 - The repo is PUBLIC. Never commit keys, tokens, passwords, customer info or anything private.
 - `content.json` is the live content of a real business. Don't rename or restructure its keys — the admin editor and `index.html` both depend on its shape. Adding a new optional key is fine if both sides handle it being missing.
