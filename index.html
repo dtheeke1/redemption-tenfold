@@ -2,407 +2,588 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Redemption TenFold Tattoo — Award-Winning Collective · Menominee, MI</title>
-  <meta name="description" content="Redemption TenFold is a collective of award-winning tattoo artists in Menominee, Michigan. Black &amp; Grey Realism, Portraiture, Blackwork, Color, and Fine Line."/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <meta name="description" content="Redemption TenFold is a collective of award-winning tattoo artists in Menominee, Michigan. Custom black &amp; grey realism, portraits, blackwork, color, fine line and scar cover-ups. Book on Vagaro."/>
+  <link rel="canonical" href="https://redemptiontenfold.com/"/>
+  <meta name="theme-color" content="#080808"/>
+
+  <!-- Social share previews (Facebook, iMessage, X, etc.) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Redemption TenFold Tattoo"/>
+  <meta property="og:title" content="Redemption TenFold Tattoo — Menominee, MI"/>
+  <meta property="og:description" content="Award-winning custom tattooing in Menominee, Michigan. Meet the artists and book your session."/>
+  <meta property="og:url" content="https://redemptiontenfold.com/"/>
+  <meta property="og:image" content="https://redemptiontenfold.com/images/adam-hero.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Gold monogram tab icon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23c9a84c' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23c9a84c' text-anchor='middle'%3ERT%3C/text%3E%3C/svg%3E"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="image" href="images/adam-hero.jpg"/>
+
+  <!-- Business info for Google (address, hours, phone) -->
+  <script type="application/ld+json" id="ld-business">
+  {
+    "@context": "https://schema.org",
+    "@type": "TattooParlor",
+    "name": "Redemption TenFold Tattoo",
+    "url": "https://redemptiontenfold.com/",
+    "image": "https://redemptiontenfold.com/images/adam-hero.jpg",
+    "telephone": "+1-906-792-6001",
+    "email": "Tenfoldtattoo@gmail.com",
+    "address": { "@type": "PostalAddress", "streetAddress": "1112 10th Street", "addressLocality": "Menominee", "addressRegion": "MI", "postalCode": "49858", "addressCountry": "US" },
+    "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "18:00" }],
+    "sameAs": ["https://www.instagram.com/redemptiontenfold/", "https://www.facebook.com/p/Redemption-TenFold-61557218847633/", "https://www.vagaro.com/redemptiontenfold"]
+  }
+  </script>
+
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --gold: #c9a84c;
+      --gold-hi: #e8c05a;
       --gold-dim: rgba(201,168,76,0.12);
       --black: #080808;
       --dark: #0f0f0f;
       --panel: #131313;
       --raised: #171717;
       --text: #ccc8c0;
-      --muted: #5a5650;
+      --muted: #8a857c;
+      --faint: #5a5650;
       --border: #1e1e1e;
+      --nav-h: 72px;
     }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    body { background: var(--black); color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 300; overflow-x: hidden; cursor: none; }
+    html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: var(--nav-h); }
+    body { background: var(--black); color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 300; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+    img { max-width: 100%; }
+    ::selection { background: var(--gold); color: var(--black); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 2000; background: var(--gold); color: var(--black); padding: 0.75rem 1.25rem; font-size: 0.8rem; text-decoration: none; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
 
-    /* CURSOR */
-    .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.1s, width 0.3s, height 0.3s; }
-    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width 0.3s, height 0.3s; }
+    /* Film grain over the whole page — adds texture to the flat black */
+    .grain { position: fixed; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1.2s steps(6) infinite; }
+    @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+    /* Scroll progress line */
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); transform-origin: 0 50%; transform: scaleX(0); z-index: 600; pointer-events: none; }
+
+    /* CURSOR (desktop mouse only) */
+    .cursor, .cursor-ring { display: none; }
+    body.has-cursor .cursor { display: block; position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.15s, opacity 0.3s; left: -50px; top: -50px; }
+    body.has-cursor .cursor-ring { display: block; position: fixed; width: 36px; height: 36px; border: 1px solid rgba(201,168,76,0.45); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width 0.3s, height 0.3s, background 0.3s; left: -50px; top: -50px; }
+    body.has-cursor .cursor-ring.view { width: 78px; height: 78px; background: rgba(201,168,76,0.12); }
+    body.has-cursor .cursor-ring.view::after { content: 'View'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 
     /* SCROLL REVEAL */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
     .reveal-left.visible { opacity: 1; transform: translateX(0); }
-    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
     .reveal-right.visible { opacity: 1; transform: translateX(0); }
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
 
+    /* Shared section heading pieces */
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); font-weight: 500; display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.25rem; }
+    .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.4vw, 2.9rem); font-weight: 300; line-height: 1.15; }
+    .sec-title em { font-style: italic; color: var(--gold); }
+
     /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; justify-content: space-between; align-items: center; padding: 1rem 4rem; transition: background 0.4s, padding 0.4s; }
-    nav.scrolled { background: rgba(8,8,8,0.97); padding: 0.75rem 4rem; border-bottom: 1px solid var(--border); }
-    .logo-wrap { display: flex; align-items: center; text-decoration: none; }
-    .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold); line-height: 1; white-space: nowrap; }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
-    .nav-links a { color: var(--gold); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; transition: color 0.3s; }
-    .nav-links a:hover { color: #fff; }
-    .nav-book { border: 1px solid rgba(201,168,76,0.35) !important; color: var(--gold) !important; padding: 0.55rem 1.4rem; transition: all 0.3s !important; }
-    .nav-book:hover { background: var(--gold) !important; color: var(--black) !important; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 4rem; transition: background 0.4s, padding 0.4s, border-color 0.4s; border-bottom: 1px solid transparent; }
+    nav.scrolled { background: rgba(8,8,8,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0.75rem 4rem; border-bottom-color: var(--border); }
+    .logo-wrap { display: flex; align-items: center; text-decoration: none; gap: 0.85rem; }
+    .logo-mark { width: 34px; height: 34px; border: 1px solid rgba(201,168,76,0.6); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 0.95rem; letter-spacing: 0.05em; flex-shrink: 0; }
+    .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); line-height: 1; white-space: nowrap; }
+    .nav-links { display: flex; gap: 2.1rem; list-style: none; align-items: center; }
+    .nav-links a { position: relative; color: var(--gold); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; transition: color 0.3s; padding: 0.3rem 0; }
+    .nav-links a:not(.nav-book)::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.35s ease; }
+    .nav-links a:not(.nav-book):hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-book { border: 1px solid rgba(201,168,76,0.45); color: var(--gold) !important; padding: 0.6rem 1.4rem !important; transition: all 0.3s !important; }
+    .nav-book:hover { background: var(--gold); color: var(--black) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; background: none; border: none; }
     .hamburger span { display: block; width: 24px; height: 1px; background: var(--text); }
-    .mobile-menu { display: none; position: fixed; inset: 0; background: rgba(8,8,8,0.98); z-index: 490; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a { color: var(--text); text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; letter-spacing: 0.08em; transition: color 0.3s; }
+    .mobile-menu { position: fixed; inset: 0; background: rgba(8,8,8,0.98); z-index: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+    .mobile-menu.open { opacity: 1; visibility: visible; }
+    .mobile-menu a { color: var(--text); text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; letter-spacing: 0.06em; transition: color 0.3s, transform 0.5s, opacity 0.5s; transform: translateY(14px); opacity: 0; }
+    .mobile-menu.open a { transform: none; opacity: 1; }
+    .mobile-menu.open a:nth-child(3){transition-delay:.05s}.mobile-menu.open a:nth-child(4){transition-delay:.1s}.mobile-menu.open a:nth-child(5){transition-delay:.15s}.mobile-menu.open a:nth-child(6){transition-delay:.2s}.mobile-menu.open a:nth-child(7){transition-delay:.25s}.mobile-menu.open a:nth-child(8){transition-delay:.3s}.mobile-menu.open a:nth-child(9){transition-delay:.35s}
     .mobile-menu a:hover { color: var(--gold); }
-    .mobile-close { position: absolute; top: 2rem; right: 2rem; font-size: 1.5rem; color: var(--muted); cursor: pointer; background: none; border: none; }
+    .mobile-menu .m-book { color: var(--gold); font-style: italic; }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; color: var(--muted); cursor: pointer; background: none; border: none; padding: 0.5rem; line-height: 1; }
 
     /* HERO */
-    .hero { height: 100vh; position: relative; display: flex; align-items: flex-end; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: url('images/adam-hero.jpg') center/cover no-repeat; }
-    .hero-veil { position: absolute; inset: 0; background: linear-gradient(to right, rgba(8,8,8,0.75) 35%, rgba(8,8,8,0.15) 100%), linear-gradient(to top, rgba(8,8,8,0.5) 0%, transparent 50%); }
-    .hero-content { position: relative; z-index: 1; padding: 0 5rem 7rem; max-width: 700px; }
-    .hero-overline { font-size: 0.58rem; letter-spacing: 0.55em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1.25rem; opacity: 0; animation: fadeUp 1s 0.3s forwards; }
+    .hero { height: 100vh; height: 100svh; min-height: 600px; position: relative; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; will-change: transform; }
+    .hero-img { position: absolute; inset: -4%; background: url('images/adam-hero.jpg') center 35%/cover no-repeat; animation: kenburns 22s ease-in-out infinite alternate; }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09) translate(-1%, -1%); } }
+    .hero-veil { position: absolute; inset: 0; background: linear-gradient(to right, rgba(8,8,8,0.88) 30%, rgba(8,8,8,0.25) 100%), linear-gradient(to top, rgba(8,8,8,0.95) 0%, transparent 45%), radial-gradient(ellipse at 70% 40%, transparent 30%, rgba(0,0,0,0.5) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: calc(var(--nav-h) + 2rem) 5rem 7rem; max-width: 980px; }
+    .hero-overline { font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.75rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s 0.3s forwards; }
     .hero-overline::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-    .hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 6vw, 7rem); font-weight: 300; line-height: 1.02; letter-spacing: 0.01em; margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s 0.5s forwards; }
+    .open-chip { display: inline-flex; align-items: center; gap: 0.55rem; border: 1px solid rgba(201,168,76,0.3); padding: 0.4rem 0.85rem; letter-spacing: 0.2em; color: var(--text); background: rgba(8,8,8,0.5); }
+    .open-chip .pulse { width: 7px; height: 7px; border-radius: 50%; background: #6fbf73; box-shadow: 0 0 0 0 rgba(111,191,115,0.6); animation: pulse 2s infinite; }
+    .open-chip.closed .pulse { background: var(--faint); animation: none; box-shadow: none; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(111,191,115,0.6); } 70% { box-shadow: 0 0 0 8px rgba(111,191,115,0); } 100% { box-shadow: 0 0 0 0 rgba(111,191,115,0); } }
+    .hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, min(5.6vw, 9.5vh), 6.6rem); font-weight: 300; line-height: 1.02; letter-spacing: 0.01em; margin-bottom: 2rem; }
+    .hero-content h1 .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+    .hero-content h1 .line > span { display: inline-block; transform: translateY(105%); animation: lineUp 1.1s cubic-bezier(.2,.7,.2,1) forwards; }
+    .hero-content h1 .line:nth-child(1) > span { animation-delay: 0.45s; }
+    .hero-content h1 .line:nth-child(2) > span { animation-delay: 0.6s; }
+    .hero-content h1 .line:nth-child(3) > span { animation-delay: 0.75s; }
+    @keyframes lineUp { to { transform: translateY(0); } }
     .hero-content h1 em { font-style: italic; color: var(--gold); }
-    .hero-content p { font-size: 0.88rem; line-height: 2; color: var(--text); max-width: 400px; margin-bottom: 3rem; opacity: 0; animation: fadeUp 1s 0.7s forwards; }
-    .hero-btns { display: flex; gap: 1rem; opacity: 0; animation: fadeUp 1s 0.9s forwards; }
-    .btn-gold { display: inline-block; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 0.58rem; letter-spacing: 0.32em; text-transform: uppercase; padding: 1rem 2.5rem; transition: all 0.3s; }
-    .btn-gold:hover { background: var(--gold); color: var(--black); }
-    .btn-ghost-white { display: inline-block; border: 1px solid rgba(204,200,192,0.2); color: var(--muted); text-decoration: none; font-size: 0.58rem; letter-spacing: 0.32em; text-transform: uppercase; padding: 1rem 2.5rem; transition: all 0.3s; }
-    .btn-ghost-white:hover { border-color: var(--text); color: var(--text); }
-    .hero-scroll { position: absolute; bottom: 3rem; right: 5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; z-index: 1; opacity: 0; animation: fadeUp 1s 1.2s forwards; }
+    .hero-content p { font-size: 0.92rem; line-height: 2; color: var(--text); max-width: 440px; margin-bottom: 3rem; opacity: 0; animation: fadeUp 1s 1s forwards; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 1s 1.15s forwards; }
+    .btn-gold, .btn-solid { position: relative; overflow: hidden; display: inline-block; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase; padding: 1.05rem 2.5rem; transition: color 0.35s; font-weight: 500; z-index: 0; background: none; cursor: pointer; font-family: inherit; }
+    .btn-gold::before, .btn-solid::before { content: ''; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(.2,.7,.2,1); z-index: -1; }
+    .btn-gold:hover { color: var(--black); }
+    .btn-gold:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn-solid { background: var(--gold); color: var(--black); }
+    .btn-solid::before { background: var(--gold-hi); }
+    .btn-solid:hover::before { transform: scaleX(1); transform-origin: left; }
+    .hero-scroll { position: absolute; bottom: 3rem; right: 5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; z-index: 2; opacity: 0; animation: fadeUp 1s 1.4s forwards; text-decoration: none; }
     .hero-scroll span { font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; }
     .scroll-line { width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
     @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* CREDENTIALS STRIP */
+    .creds-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); background: var(--black); }
+    .creds-strip div { padding: 1.6rem 1.5rem; text-align: center; border-right: 1px solid var(--border); }
+    .creds-strip div:last-child { border-right: none; }
+    .creds-strip strong { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.25rem; color: var(--gold); margin-bottom: 0.3rem; }
+    .creds-strip span { font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+
     /* MARQUEE */
-    .marquee { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 1.1rem 0; }
-    .marquee-track { display: flex; animation: marquee 30s linear infinite; white-space: nowrap; }
-    .marquee-track span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; letter-spacing: 0.08em; color: var(--muted); padding: 0 2rem; }
-    .marquee-track .dot { color: var(--gold); padding: 0; }
+    .marquee { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; padding: 1.2rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; white-space: nowrap; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; letter-spacing: 0.08em; color: var(--muted); padding: 0 2rem; }
+    .marquee-track .dot { color: var(--gold); padding: 0; font-style: normal; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
     /* PHILOSOPHY */
-    .philosophy { padding: 9rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 9rem; align-items: center; background: var(--black); }
-    .phil-text .eyebrow { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 500; }
-    .phil-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.75rem; font-weight: 300; line-height: 1.2; margin-bottom: 2rem; }
+    .philosophy { padding: 9rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center; background: var(--black); }
+    .phil-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.3rem, 3.6vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 2rem; }
     .phil-text h2 em { font-style: italic; color: var(--gold); }
-    .phil-text p { font-size: 0.88rem; line-height: 2; color: var(--text); margin-bottom: 1.25rem; }
-    .phil-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
-    .stat-cell { background: var(--panel); padding: 2.5rem 2rem; }
+    .phil-text p { font-size: 0.9rem; line-height: 2; color: var(--text); margin-bottom: 1.25rem; }
+    .phil-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .stat-cell { background: var(--panel); padding: 2.75rem 2rem; position: relative; overflow: hidden; transition: background 0.4s; }
+    .stat-cell::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+    .stat-cell:hover { background: var(--raised); }
+    .stat-cell:hover::after { transform: scaleX(1); }
     .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--gold); line-height: 1; }
-    .stat-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; }
+    .stat-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; line-height: 1.6; }
 
     /* ABOUT */
     .about { background: var(--panel); border-top: 1px solid var(--border); padding: 8rem 5rem; }
     .about-inner { max-width: 1100px; margin: 0 auto; }
-    .about-eyebrow { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1.25rem; font-weight: 500; }
-    .about-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-    .about-intro { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.5vw, 2.1rem); font-weight: 300; line-height: 1.55; color: var(--text); margin-bottom: 3.5rem; max-width: 820px; }
+    .about-intro { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 300; line-height: 1.55; color: var(--text); margin-bottom: 3.5rem; max-width: 840px; }
     .about-intro em { font-style: italic; color: var(--gold); }
-    .about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; margin-bottom: 3.5rem; }
-    .about-body p { font-size: 0.88rem; line-height: 2.1; color: var(--text); }
+    .about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 5rem; margin-bottom: 3.5rem; }
+    .about-body p { font-size: 0.9rem; line-height: 2.05; color: var(--text); }
+    .about-body p:first-child::first-letter { font-family: 'Cormorant Garamond', serif; float: left; font-size: 3.6rem; line-height: 0.85; padding: 0.35rem 0.6rem 0 0; color: var(--gold); }
     .about-styles { margin-bottom: 3.5rem; }
-    .about-styles h4 { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; font-weight: 500; }
-    .style-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .style-tag { border: 1px solid rgba(201,168,76,0.3); color: var(--text); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.55rem 1.25rem; transition: all 0.3s; }
-    .style-tag:hover { border-color: var(--gold); color: var(--gold); }
-    .about-closing { border-top: 1px solid var(--border); padding-top: 3rem; }
-    .about-closing blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-style: italic; font-weight: 300; line-height: 1.5; color: var(--text); margin-bottom: 0.75rem; }
+    .about-styles h4 { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; font-weight: 500; }
+    .style-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .style-tag { border: 1px solid rgba(201,168,76,0.28); color: var(--text); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.6rem 1.2rem; transition: all 0.3s; }
+    .style-tag:hover { border-color: var(--gold); color: var(--black); background: var(--gold); }
+    .about-closing { border-top: 1px solid var(--border); padding-top: 3rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+    .about-closing blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-style: italic; font-weight: 300; line-height: 1.5; color: var(--text); position: relative; padding-left: 2rem; border-left: 1px solid var(--gold); }
     .about-closing blockquote em { color: var(--gold); font-style: normal; }
-    .about-closing p { font-size: 0.88rem; color: var(--text); line-height: 1.9; }
-    @media (max-width: 960px) {
-      .about { padding: 5rem 1.5rem; }
-      .about-body { grid-template-columns: 1fr; gap: 1.5rem; }
-    }
+    .about-closing p { font-size: 0.9rem; color: var(--text); line-height: 1.95; }
 
-    /* ── ARTIST SECTION ── */
+    /* ARTISTS */
     .artists { background: var(--dark); border-top: 1px solid var(--border); }
-    .artists-header { padding: 6rem 5rem 4rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; }
-    .artists-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; }
-    .artists-header h2 em { font-style: italic; color: var(--gold); }
-    .artists-header p { font-size: 0.88rem; color: var(--text); max-width: 340px; line-height: 1.85; }
+    .artists-header { padding: 7rem 5rem 4rem; display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: end; }
+    .artists-header p { font-size: 0.9rem; color: var(--text); max-width: 400px; line-height: 1.9; margin-top: 1.25rem; }
+    .artist-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .pick { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.5rem; background: var(--panel); text-decoration: none; transition: background 0.35s; position: relative; }
+    .pick:hover { background: var(--raised); }
+    .pick img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid rgba(201,168,76,0.45); flex-shrink: 0; transition: border-color 0.3s, transform 0.4s; }
+    .pick:hover img { border-color: var(--gold); transform: scale(1.06); }
+    .pick b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.35rem; color: #fff; }
+    .pick small { display: block; font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 0.25rem; line-height: 1.6; }
+    .pick .arrow { margin-left: auto; color: var(--gold); transition: transform 0.3s; }
+    .pick:hover .arrow { transform: translateY(3px); }
 
-    /* ── Artist card: 3 zones stacked ── */
-    .artist-card { border-bottom: 1px solid var(--border); }
-
-    /* Zone 1 — Identity bar */
-    .artist-identity { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 2rem 4rem; background: var(--panel); border-bottom: 1px solid var(--border); }
-    .artist-identity .book-btn:first-child { justify-self: center; }
-    .artist-identity .book-btn:last-child { justify-self: center; }
+    .artist-card { border-top: 1px solid var(--border); }
+    .artist-identity { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 2rem 4rem; background: var(--panel); border-bottom: 1px solid var(--border); gap: 1.5rem; }
+    .artist-identity .book-btn:first-child { justify-self: start; }
+    .artist-identity .book-btn:last-child { justify-self: end; }
     .artist-identity-center { display: flex; align-items: center; gap: 1.5rem; justify-content: center; }
-    .artist-headshot { width: 88px; height: 88px; object-fit: cover; object-position: center top; border-radius: 50%; border: 2px solid rgba(201,168,76,0.4); filter: grayscale(15%); flex-shrink: 0; transition: filter 0.4s, border-color 0.4s; }
+    .artist-headshot { width: 92px; height: 92px; object-fit: cover; object-position: center top; border-radius: 50%; border: 2px solid rgba(201,168,76,0.4); filter: grayscale(15%); flex-shrink: 0; transition: filter 0.4s, border-color 0.4s; }
     .artist-card:hover .artist-headshot { filter: grayscale(0%); border-color: var(--gold); }
-    .artist-id-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: #fff; line-height: 1.1; }
-    .artist-id-text .artist-title { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 0.3rem; display: block; font-weight: 500; }
-    .artist-identity .book-btn { border: 1px solid rgba(201,168,76,0.4); color: var(--gold); text-decoration: none; font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; padding: 0.7rem 1.75rem; white-space: nowrap; transition: all 0.3s; flex-shrink: 0; }
+    .artist-id-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 400; color: #fff; line-height: 1.1; }
+    .artist-id-text .artist-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-top: 0.4rem; display: block; font-weight: 500; line-height: 1.6; }
+    .artist-identity .book-btn { border: 1px solid rgba(201,168,76,0.45); color: var(--gold); text-decoration: none; font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; padding: 0.8rem 1.75rem; white-space: nowrap; transition: all 0.3s; font-weight: 500; }
     .artist-identity .book-btn:hover { background: var(--gold); color: var(--black); }
+    .artist-identity .book-btn.solid { background: var(--gold); color: var(--black); }
+    .artist-identity .book-btn.solid:hover { background: var(--gold-hi); }
 
-    /* Zone 2 — Bio (compact 2-col) */
-    .artist-bio-section { padding: 2.75rem 4rem; background: var(--black); border-bottom: 1px solid var(--border); column-count: 2; column-gap: 4rem; }
-    .artist-bio-section p { font-size: 0.88rem; line-height: 2.05; color: var(--text); margin-bottom: 1.1rem; break-inside: avoid; }
+    .artist-bio-wrap { background: var(--black); border-bottom: 1px solid var(--border); padding: 2.75rem 4rem; }
+    .artist-bio-section { column-count: 2; column-gap: 4rem; position: relative; }
+    .artist-bio-section p { font-size: 0.9rem; line-height: 2.05; color: var(--text); margin-bottom: 1.1rem; break-inside: avoid; }
     .artist-bio-section p:last-child { margin-bottom: 0; }
+    .artist-bio-section.collapsed p.extra { display: none; }
+    .bio-toggle { margin-top: 1.5rem; background: none; border: none; color: var(--gold); font-family: inherit; font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0; font-weight: 500; }
+    .bio-toggle .ic { transition: transform 0.3s; display: inline-block; }
+    .bio-toggle[aria-expanded="true"] .ic { transform: rotate(180deg); }
 
-    /* Zone 3 — Full-width large photo grid */
-    .artist-gallery-wrap { background: var(--black); border-bottom: 1px solid var(--border); padding: 2.5rem 4rem; }
-    .artist-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .artist-gallery.four-col { grid-template-columns: repeat(4, 1fr); }
-    .artist-gallery img { width: 100%; height: 300px; object-fit: contain; background: #0d0d0d; filter: brightness(0.95); transition: filter 0.4s, transform 0.5s; cursor: pointer; display: block; border-radius: 2px; }
-    .artist-gallery img:hover { filter: brightness(1); transform: scale(1.02); }
-    .gallery-portfolio-link { display: block; text-align: center; padding: 2rem 2rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--black); text-decoration: none; background: var(--gold); transition: background 0.3s, color 0.3s, letter-spacing 0.3s; }
-    .gallery-portfolio-link:hover { background: #e8c05a; letter-spacing: 0.38em; }
+    .artist-footer { display: flex; align-items: flex-start; gap: 3rem; padding: 1.9rem 4rem; background: var(--panel); border-bottom: 1px solid var(--border); }
+    .artist-creds { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem 2.5rem; flex: 1; }
+    .cred { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.8rem; color: var(--text); line-height: 1.55; }
+    .cred::before { content: '✦'; color: var(--gold); font-size: 0.6rem; line-height: 2.1; flex-shrink: 0; }
 
-    /* Zone 3 — Credentials + links footer */
-    .artist-footer { display: flex; align-items: flex-start; gap: 3rem; padding: 1.75rem 4rem; background: var(--panel); flex-wrap: wrap; }
-    .artist-creds { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; flex: 1; }
-    .cred { display: flex; align-items: center; gap: 0.65rem; font-size: 0.78rem; color: var(--text); }
-    .cred::before { content: ''; display: block; width: 14px; height: 1px; background: var(--gold); flex-shrink: 0; }
-    .artist-links { display: flex; gap: 1.75rem; align-items: center; flex-shrink: 0; }
-    .artist-links a { color: var(--text); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.3s; }
-    .artist-links a:hover { color: var(--gold); }
-    .artist-links .portfolio-link { color: var(--gold); }
+    .artist-gallery-wrap { background: var(--black); padding: 2.5rem 4rem 3rem; }
+    .gallery-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .gallery-meta span { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+    .gallery-meta span b { color: var(--gold); font-weight: 500; }
+    /* Masonry: every photo at its natural shape, no black letterbox bars */
+    .artist-gallery { column-count: 4; column-gap: 12px; }
+    .artist-gallery.three-col { column-count: 3; }
+    .g-item { break-inside: avoid; margin-bottom: 12px; position: relative; overflow: hidden; display: block; background: #0d0d0d; cursor: zoom-in; border: none; padding: 0; width: 100%; }
+    .g-item img { width: 100%; height: auto; display: block; transition: transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.5s, opacity 0.6s; filter: brightness(0.92) saturate(0.95); opacity: 0; }
+    .g-item img.loaded { opacity: 1; }
+    .g-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.55), transparent 50%); opacity: 0; transition: opacity 0.4s; }
+    .g-item .zoom { position: absolute; right: 12px; bottom: 12px; z-index: 1; width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-size: 1rem; opacity: 0; transform: translateY(8px); transition: all 0.4s; background: rgba(8,8,8,0.6); }
+    .g-item:hover img, .g-item:focus-visible img { transform: scale(1.045); filter: brightness(1) saturate(1); }
+    .g-item:hover::after, .g-item:focus-visible::after { opacity: 1; }
+    .g-item:hover .zoom, .g-item:focus-visible .zoom { opacity: 1; transform: none; }
+    .g-item.hidden-item { display: none; }
+    .gallery-more { display: flex; justify-content: center; margin: 1.75rem 0 0; }
+    .gallery-portfolio-link { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center; padding: 1.6rem 2rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--black); text-decoration: none; background: var(--gold); transition: background 0.3s, letter-spacing 0.35s; }
+    .gallery-portfolio-link:hover { background: var(--gold-hi); letter-spacing: 0.34em; }
 
     /* LIGHTBOX */
-    .lightbox { display: none; position: fixed; inset: 0; background: rgba(8,8,8,0.97); z-index: 1000; align-items: center; justify-content: center; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 85vw; max-height: 85vh; object-fit: contain; }
-    .lightbox-close { position: absolute; top: 2rem; right: 2.5rem; color: var(--muted); font-size: 2rem; cursor: pointer; background: none; border: none; line-height: 1; transition: color 0.3s; }
+    .lightbox { position: fixed; inset: 0; background: rgba(5,5,5,0.985); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; touch-action: pan-y; }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 86vw; max-height: 82vh; object-fit: contain; transition: opacity 0.25s, transform 0.35s; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+    .lightbox img.swap { opacity: 0; transform: scale(0.98); }
+    .lb-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; }
+    .lb-caption { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+    .lb-caption b { color: var(--gold); font-weight: 500; }
+    .lightbox-close { color: var(--muted); font-size: 2.2rem; cursor: pointer; background: none; border: none; line-height: 1; transition: color 0.3s; padding: 0.25rem 0.5rem; }
     .lightbox-close:hover { color: var(--gold); }
-    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 2rem; cursor: pointer; background: none; border: none; padding: 1rem; transition: color 0.3s; }
+    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); color: var(--gold); width: 52px; height: 52px; border: 1px solid rgba(201,168,76,0.35); font-size: 1.4rem; cursor: pointer; background: rgba(8,8,8,0.5); transition: all 0.3s; display: grid; place-items: center; }
     .lightbox-prev { left: 2rem; }
     .lightbox-next { right: 2rem; }
-    .lightbox-prev:hover, .lightbox-next:hover { color: var(--gold); }
+    .lightbox-prev:hover, .lightbox-next:hover { background: var(--gold); color: var(--black); }
+    .lb-cta { position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 
-    /* VIDEO */
-    .studio-video { background: var(--dark); border-top: 1px solid var(--border); padding: 8rem 5rem; }
-    .video-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem; align-items: center; }
-    .video-text .eyebrow { font-size: 0.56rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
-    .video-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; line-height: 1.2; margin-bottom: 1.25rem; }
-    .video-text h2 em { font-style: italic; color: var(--gold); }
-    .video-text p { font-size: 0.84rem; line-height: 2; color: var(--muted); }
-    .video-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: var(--black); border: 1px solid var(--border); overflow: hidden; }
-    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
-    @media (max-width: 960px) {
-      .studio-video { padding: 5rem 1.5rem; }
-      .video-inner { grid-template-columns: 1fr; gap: 3rem; }
-    }
+    /* PROCESS */
+    .process { background: var(--black); border-top: 1px solid var(--border); padding: 8rem 5rem; }
+    .process-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 3rem; margin-bottom: 4rem; flex-wrap: wrap; }
+    .process-head p { font-size: 0.9rem; line-height: 1.9; max-width: 420px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; counter-reset: step; }
+    .steps::before { content: ''; position: absolute; top: 27px; left: 28px; right: calc(25% + 2.5rem - 28px); height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.15)); }
+    .step { position: relative; padding-right: 2.5rem; }
+    .step-dot { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--gold); background: var(--black); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--gold); position: relative; z-index: 1; margin-bottom: 1.75rem; transition: background 0.4s, color 0.4s; }
+    .step:hover .step-dot { background: var(--gold); color: var(--black); }
+    .step h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.4rem; color: #fff; margin-bottom: 0.75rem; }
+    .step p { font-size: 0.86rem; line-height: 1.95; }
+
+    /* STUDIO REEL */
+    .reel { background: var(--dark); border-top: 1px solid var(--border); padding: 8rem 5rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: center; overflow: hidden; }
+    .reel-text p { font-size: 0.9rem; line-height: 2; margin: 1.5rem 0 2.5rem; max-width: 460px; }
+    .reel-frame { position: relative; justify-self: center; width: min(360px, 80vw); aspect-ratio: 9/16; border: 1px solid rgba(201,168,76,0.4); padding: 10px; background: var(--black); }
+    .reel-frame::before { content: ''; position: absolute; inset: -22px 22px 22px -22px; border: 1px solid var(--border); z-index: -1; }
+    .reel-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+    .reel-tag { position: absolute; top: 22px; left: 22px; font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; background: rgba(8,8,8,0.75); color: var(--gold); padding: 0.45rem 0.75rem; border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; gap: 0.5rem; }
+    .reel-tag i { width: 6px; height: 6px; border-radius: 50%; background: #d9534f; display: inline-block; animation: pulseRed 1.6s infinite; }
+    @keyframes pulseRed { 50% { opacity: 0.25; } }
+    .reel-sound { position: absolute; right: 22px; bottom: 22px; width: 40px; height: 40px; border: 1px solid rgba(201,168,76,0.45); background: rgba(8,8,8,0.7); color: var(--gold); cursor: pointer; display: grid; place-items: center; font-size: 0.9rem; }
 
     /* REVIEWS */
     .reviews { padding: 8rem 5rem; background: var(--black); border-top: 1px solid var(--border); }
     .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
-    .reviews-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; }
-    .reviews-header h2 em { font-style: italic; color: var(--gold); }
-    .reviews-meta { text-align: right; }
-    .reviews-score { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--gold); line-height: 1; }
-    .reviews-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.1em; margin: 0.25rem 0; }
-    .reviews-count { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
-    .review-card { background: var(--panel); padding: 2.5rem; transition: background 0.3s; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .review-card { background: var(--panel); padding: 2.75rem 2.5rem; transition: background 0.3s; position: relative; }
+    .review-card::before { content: '\201C'; position: absolute; top: 1rem; right: 1.75rem; font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--gold); opacity: 0.18; line-height: 1; }
     .review-card:hover { background: var(--raised); }
-    .review-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
-    .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; font-weight: 300; line-height: 1.75; color: var(--text); margin-bottom: 1.75rem; }
-    .review-author { display: flex; align-items: center; gap: 1rem; }
-    .review-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; filter: grayscale(30%); }
-    .review-name { font-size: 0.72rem; font-weight: 500; color: var(--text); }
-    .review-date { font-size: 0.62rem; color: var(--muted); margin-top: 0.15rem; }
-    .review-source { display: flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
-    .g-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .review-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 1.25rem; }
+    .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-style: italic; font-weight: 300; line-height: 1.75; color: var(--text); margin-bottom: 1.75rem; }
+    .review-name { font-size: 0.74rem; font-weight: 500; color: var(--text); letter-spacing: 0.08em; }
+    .review-source { margin-top: 0.4rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .reviews-cta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .reviews-cta > div { background: var(--panel); padding: 3.5rem 3rem; }
+    .reviews-cta h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.9rem; line-height: 1.3; margin-bottom: 1rem; }
+    .reviews-cta h3 em { color: var(--gold); }
+    .reviews-cta p { font-size: 0.88rem; line-height: 1.9; }
+    .reviews-cta .actions { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+    .reviews-cta .actions a { text-align: center; }
 
     /* FAQ */
-    .faq { padding: 8rem 5rem; background: var(--dark); border-top: 1px solid var(--border); }
-    .faq-header { margin-bottom: 4rem; }
-    .faq-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; margin-bottom: 0.75rem; }
-    .faq-header h2 em { font-style: italic; color: var(--gold); }
-    .faq-header p { font-size: 0.88rem; color: var(--text); line-height: 1.85; }
-    .faq-list { max-width: 800px; }
+    .faq { padding: 8rem 5rem; background: var(--dark); border-top: 1px solid var(--border); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 6rem; align-items: start; }
+    .faq-header { position: sticky; top: calc(var(--nav-h) + 2rem); }
+    .faq-header p { font-size: 0.9rem; color: var(--text); line-height: 1.9; margin: 1.25rem 0 2rem; }
+    .faq-list { max-width: 820px; }
     .faq-item { border-bottom: 1px solid var(--border); }
     .faq-item:first-child { border-top: 1px solid var(--border); }
-    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 1.75rem 0; cursor: pointer; gap: 2rem; }
-    .faq-q h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; color: var(--text); transition: color 0.3s; }
-    .faq-item.open .faq-q h4 { color: var(--gold); }
-    .faq-icon { width: 24px; height: 24px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; color: var(--muted); font-size: 1rem; line-height: 1; }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 1.7rem 0; cursor: pointer; gap: 2rem; width: 100%; background: none; border: none; text-align: left; font: inherit; color: inherit; }
+    .faq-q h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.22rem; font-weight: 400; color: var(--text); transition: color 0.3s; }
+    .faq-q:hover h4, .faq-item.open .faq-q h4 { color: var(--gold); }
+    .faq-icon { width: 26px; height: 26px; border: 1px solid #2a2a2a; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.35s; color: var(--muted); font-size: 1rem; line-height: 1; }
     .faq-item.open .faq-icon { background: var(--gold); border-color: var(--gold); color: var(--black); transform: rotate(45deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-    .faq-item.open .faq-a { max-height: 300px; }
-    .faq-a p { font-size: 0.88rem; line-height: 2; color: var(--text); padding-bottom: 2rem; }
+    .faq-a { height: 0; overflow: hidden; transition: height 0.4s ease; }
+    .faq-a p { font-size: 0.9rem; line-height: 2; color: var(--text); padding-bottom: 2rem; padding-right: 3rem; }
 
     /* AFTERCARE */
     .aftercare { padding: 8rem 5rem; background: var(--black); border-top: 1px solid var(--border); }
-    .aftercare-header { margin-bottom: 4rem; }
-    .aftercare-header .eyebrow { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; font-weight: 500; }
-    .aftercare-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; }
-    .aftercare-header h2 em { font-style: italic; color: var(--gold); }
-    .aftercare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); margin-bottom: 3rem; }
-    .care-card { background: var(--panel); padding: 2.5rem 2rem; }
-    .care-step { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); opacity: 0.3; line-height: 1; margin-bottom: 1rem; }
-    .care-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--text); margin-bottom: 0.75rem; }
-    .care-card p { font-size: 0.88rem; line-height: 1.9; color: var(--text); }
-    .aftercare-warning { border: 1px solid rgba(201,168,76,0.2); padding: 2rem 2.5rem; background: var(--gold-dim); }
-    .aftercare-warning p { font-size: 0.88rem; line-height: 1.9; color: var(--text); }
+    .aftercare-header { margin-bottom: 4rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+    .aftercare-header p.sub { margin-top: 1rem; font-size: 0.9rem; max-width: 600px; line-height: 1.9; }
+    .aftercare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .care-card { background: var(--panel); padding: 2.75rem 2.25rem; transition: background 0.3s; }
+    .care-card:hover { background: var(--raised); }
+    .care-step { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; color: var(--gold); opacity: 0.35; line-height: 1; margin-bottom: 1rem; transition: opacity 0.3s; }
+    .care-card:hover .care-step { opacity: 0.9; }
+    .care-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: #fff; margin-bottom: 0.85rem; }
+    .care-card p { font-size: 0.88rem; line-height: 1.95; color: var(--text); }
+    .aftercare-warning { margin-top: 3rem; border: 1px solid rgba(201,168,76,0.25); border-left: 3px solid var(--gold); padding: 2rem 2.5rem; background: var(--gold-dim); }
+    .aftercare-warning p { font-size: 0.9rem; line-height: 1.9; color: var(--text); }
     .aftercare-warning p strong { color: var(--gold); font-weight: 500; }
+    .aftercare-warning a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.4); }
 
     /* LOCATION */
     .location { background: var(--dark); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; }
-    .location-map { position: relative; min-height: 480px; }
-    .location-map iframe { width: 100%; height: 100%; min-height: 480px; border: 0; filter: grayscale(60%) invert(90%) contrast(0.85); }
-    .location-info { padding: 5rem; display: flex; flex-direction: column; justify-content: center; gap: 2.5rem; }
-    .location-info .eyebrow { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-    .location-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; line-height: 1.2; }
-    .location-info h2 em { font-style: italic; color: var(--gold); }
+    .location-map { position: relative; min-height: 520px; background: #111; }
+    .location-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(100%) invert(92%) contrast(0.85) brightness(0.95); }
+    .map-pin { position: absolute; left: 1.5rem; bottom: 1.5rem; background: rgba(8,8,8,0.9); border: 1px solid rgba(201,168,76,0.35); padding: 1rem 1.25rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); pointer-events: none; }
+    .location-info { padding: 5rem; display: flex; flex-direction: column; justify-content: center; gap: 2.25rem; }
     .location-details { display: flex; flex-direction: column; }
-    .loc-row { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+    .loc-row { display: flex; justify-content: space-between; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid var(--border); gap: 1.5rem; }
     .loc-row:first-child { border-top: 1px solid var(--border); }
-    .loc-row .k { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+    .loc-row .k { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
     .loc-row .v { font-size: 0.95rem; color: var(--text); text-align: right; line-height: 1.65; font-weight: 400; }
     .loc-row a { color: var(--gold); text-decoration: none; }
-    .directions-btn { display: inline-block; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 1rem 2.5rem; transition: all 0.3s; width: fit-content; font-weight: 500; }
-    .directions-btn:hover { background: var(--gold); color: var(--black); }
+    .loc-row a:hover { color: #fff; }
+    .loc-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-    /* BOOKING */
-    .booking { padding: 9rem 5rem; background: var(--black); border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: start; }
-    .booking h2 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
-    .booking h2 em { font-style: italic; color: var(--gold); }
-    .booking > div:first-child p { font-size: 0.84rem; line-height: 2; color: var(--muted); margin-bottom: 2.5rem; }
-    .b-row { display: flex; justify-content: space-between; padding: 1.3rem 0; border-bottom: 1px solid var(--border); }
-    .b-row:first-child { border-top: 1px solid var(--border); }
-    .b-row .k { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-    .b-row .v { font-size: 0.82rem; color: var(--text); }
-    .b-row a { color: var(--gold); text-decoration: none; }
+    /* FINAL CTA */
+    .final-cta { position: relative; padding: 9rem 5rem; text-align: center; overflow: hidden; border-top: 1px solid var(--border); }
+    .final-cta-bg { position: absolute; inset: 0; background: url('images/adam-p2.jpg') center/cover no-repeat; opacity: 0.16; filter: grayscale(100%); transform: scale(1.1); }
+    .final-cta::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 0%, var(--black) 75%); }
+    .final-cta > div { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .final-cta h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .final-cta h2 em { color: var(--gold); }
+    .final-cta p { font-size: 0.92rem; line-height: 1.9; margin-bottom: 2.75rem; }
+    .final-cta .eyebrow { justify-content: center; }
+    .final-cta .eyebrow::after { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
 
     /* FOOTER */
-    footer { background: var(--dark); border-top: 1px solid var(--border); padding: 4rem 5rem 2.5rem; }
-    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+    footer { background: var(--dark); border-top: 1px solid var(--border); padding: 4.5rem 5rem 2.5rem; position: relative; z-index: 2; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
     .footer-brand .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); letter-spacing: 0.4em; text-transform: uppercase; display: block; margin-bottom: 1rem; }
-    .footer-brand p { font-size: 0.88rem; line-height: 1.9; color: var(--text); max-width: 280px; }
-    .footer-col h5 { font-size: 0.56rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
-    .footer-col a, .footer-col p { display: block; color: var(--text); text-decoration: none; font-size: 0.88rem; line-height: 2; transition: color 0.3s; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.9; color: var(--text); max-width: 300px; }
+    .footer-col h5 { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; font-weight: 500; }
+    .footer-col a, .footer-col p { display: block; color: var(--text); text-decoration: none; font-size: 0.86rem; line-height: 2.05; transition: color 0.3s; }
     .footer-col a:hover { color: var(--gold); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid var(--border); gap: 1rem; }
     .footer-bottom p { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; }
-    .footer-social { display: flex; gap: 1.5rem; }
-    .footer-social a { color: var(--text); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.3s; }
-    .footer-social a:hover { color: var(--gold); }
+    .footer-social { display: flex; gap: 0.75rem; }
+    .footer-social a { width: 40px; height: 40px; border: 1px solid #2a2a2a; display: grid; place-items: center; color: var(--text); transition: all 0.3s; }
+    .footer-social a:hover { border-color: var(--gold); color: var(--black); background: var(--gold); }
+    .footer-social svg { width: 16px; height: 16px; fill: currentColor; }
 
+    /* Back to top + mobile action bar */
+    .to-top { position: fixed; right: 1.75rem; bottom: 1.75rem; width: 46px; height: 46px; border: 1px solid rgba(201,168,76,0.45); background: rgba(8,8,8,0.85); color: var(--gold); display: grid; place-items: center; z-index: 400; opacity: 0; visibility: hidden; transform: translateY(12px); transition: all 0.35s; cursor: pointer; font-size: 1rem; }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .to-top:hover { background: var(--gold); color: var(--black); }
+    .mobile-bar { display: none; }
+
+    @media (max-width: 1100px) {
+      .nav-links { gap: 1.5rem; }
+      .artists-header { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 3rem 0; }
+      .steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 960px) {
-      nav { padding: 1rem 1.5rem; }
-      nav.scrolled { padding: 0.75rem 1.5rem; }
-      .logo-name { font-size: 1rem; letter-spacing: 0.3em; }
-      .logo-sub { font-size: 0.42rem; letter-spacing: 0.1em; }
+      :root { --nav-h: 60px; }
+      nav, nav.scrolled { padding: 0.8rem 1.25rem; }
+      .logo-name { font-size: 0.92rem; letter-spacing: 0.28em; }
+      .logo-mark { width: 30px; height: 30px; font-size: 0.85rem; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      .hero-content { padding: 0 1.5rem 5rem; }
-      .hero-content h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .hero-content { padding: 0 1.5rem 6.5rem; }
+      .hero-content h1 { font-size: clamp(2.7rem, 11vw, 4rem); }
+      .hero-overline { letter-spacing: 0.3em; gap: 0.8rem; }
+      .open-chip { letter-spacing: 0.12em; font-size: 0.56rem; }
       .hero-scroll { display: none; }
-      .philosophy { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
-      .about { padding: 4rem 1.5rem; }
+      .hero-veil { background: linear-gradient(to top, rgba(8,8,8,0.97) 10%, rgba(8,8,8,0.45) 60%, rgba(8,8,8,0.35) 100%); }
+      .creds-strip { grid-template-columns: 1fr 1fr; }
+      .creds-strip div:nth-child(2) { border-right: none; }
+      .creds-strip div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .creds-strip div { padding: 1.25rem 0.75rem; }
+      .creds-strip strong { font-size: 1.05rem; }
+      .creds-strip span { font-size: 0.52rem; letter-spacing: 0.18em; }
+      .philosophy { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .about { padding: 5rem 1.5rem; }
       .about-body { grid-template-columns: 1fr; gap: 1.5rem; }
-      .artists-header { flex-direction: column; padding: 3rem 1.5rem 2rem; }
-      .artist-identity { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1.25rem; gap: 1.25rem; }
-      .artist-identity-center { justify-content: center; }
-      .artist-identity .book-btn { width: 100%; text-align: center; max-width: 320px; }
-      .artist-bio-section { padding: 1.5rem; column-count: 1; }
-      .artist-gallery-wrap { padding: 1.5rem; }
-      .artist-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .artist-gallery.four-col { grid-template-columns: repeat(2, 1fr); }
-      .artist-gallery img { height: 180px; }
-      .artist-footer { padding: 1.5rem; flex-direction: column; gap: 1.5rem; }
-      .artist-links { flex-wrap: wrap; gap: 1rem; }
-      .reviews { padding: 4rem 1.5rem; }
-      .reviews-header { flex-direction: column; align-items: flex-start; }
-      .reviews-meta { text-align: left; }
-      .reviews-grid { grid-template-columns: 1fr; }
-      .faq { padding: 4rem 1.5rem; }
-      .aftercare { padding: 4rem 1.5rem; }
+      .about-closing { grid-template-columns: 1fr; gap: 2rem; }
+      .artists-header { padding: 5rem 1.5rem 2.5rem; gap: 2rem; }
+      .artist-picker { grid-template-columns: 1fr; }
+      .artist-identity { display: flex; flex-direction: column; align-items: center; padding: 2rem 1.25rem; gap: 1.25rem; text-align: center; }
+      .artist-identity-center { flex-direction: column; gap: 1rem; }
+      .artist-identity .book-btn { width: 100%; text-align: center; max-width: 340px; order: 3; }
+      .artist-identity .book-btn.solid { order: 2; }
+      .artist-bio-wrap { padding: 2rem 1.5rem; }
+      .artist-bio-section { column-count: 1; }
+      .artist-gallery-wrap { padding: 1.75rem 1rem 2rem; }
+      .artist-gallery, .artist-gallery.three-col { column-count: 2; column-gap: 8px; }
+      .g-item { margin-bottom: 8px; }
+      .g-item .zoom { display: none; }
+      .gallery-portfolio-link { font-size: 0.64rem; letter-spacing: 0.16em; padding: 1.35rem 1rem; }
+      .gallery-portfolio-link:hover { letter-spacing: 0.16em; }
+      .artist-footer { padding: 1.75rem 1.5rem; }
+      .artist-creds { grid-template-columns: 1fr; }
+      .lightbox-prev, .lightbox-next { display: none; }
+      .lightbox img { max-width: 96vw; max-height: 76vh; }
+      .lb-bar { padding: 1rem 1.25rem; }
+      .process { padding: 5rem 1.5rem; }
+      .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+      .step { display: grid; grid-template-columns: 56px 1fr; gap: 0 1.25rem; padding-right: 0; }
+      .step-dot { margin-bottom: 0; grid-row: span 2; }
+      .reel { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 4rem; }
+      .reviews { padding: 5rem 1.5rem; }
+      .reviews-grid, .reviews-cta { grid-template-columns: 1fr; }
+      .reviews-cta > div { padding: 2.5rem 1.75rem; }
+      .faq { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 2.5rem; }
+      .faq-header { position: static; }
+      .faq-a p { padding-right: 0; }
+      .aftercare { padding: 5rem 1.5rem; }
       .aftercare-grid { grid-template-columns: 1fr; }
       .location { grid-template-columns: 1fr; }
-      .location-map { min-height: 300px; }
-      .location-map iframe { min-height: 300px; }
-      .location-info { padding: 2.5rem 1.5rem; }
+      .location-map { min-height: 320px; }
+      .location-info { padding: 3rem 1.5rem; }
       .loc-row { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
       .loc-row .v { text-align: left; }
-      footer { padding: 3rem 1.5rem 2rem; }
+      .final-cta { padding: 6rem 1.5rem; }
+      footer { padding: 3.5rem 1.5rem calc(6rem + env(safe-area-inset-bottom)); }
       .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
-      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
-      .footer-social { flex-wrap: wrap; justify-content: center; }
+      .footer-bottom { flex-direction: column; gap: 1.25rem; text-align: center; }
+      .to-top { bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 1rem; width: 42px; height: 42px; }
+      .mobile-bar { display: grid; grid-template-columns: 1fr 1fr 1.3fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 450; background: rgba(8,8,8,0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); transform: translateY(110%); transition: transform 0.4s; }
+      .mobile-bar.show { transform: none; }
+      .mobile-bar a { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.8rem 0.5rem; color: var(--text); text-decoration: none; font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; border-right: 1px solid var(--border); }
+      .mobile-bar a svg { width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+      .mobile-bar a.book { background: var(--gold); color: var(--black); font-weight: 600; border-right: none; justify-content: center; flex-direction: row; font-size: 0.66rem; }
+    }
+
+    /* Respect "reduce motion" accessibility setting */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      html { scroll-behavior: auto; }
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+      .grain { display: none; }
+    }
+
+    /* Print: aftercare card only */
+    @media print {
+      body.print-aftercare > *:not(main) { display: none !important; }
+      body.print-aftercare main > *:not(#aftercare) { display: none !important; }
+      body.print-aftercare { background: #fff; color: #000; }
+      body.print-aftercare .aftercare { background: #fff; padding: 0; border: none; }
+      body.print-aftercare .aftercare * { color: #000 !important; background: #fff !important; opacity: 1 !important; transform: none !important; }
+      body.print-aftercare .aftercare-grid { gap: 12px; border: none; }
+      body.print-aftercare .care-card { border: 1px solid #999; }
+      body.print-aftercare .print-btn { display: none; }
+      body.print-aftercare .aftercare-header::after { content: 'Redemption TenFold Tattoo · 1112 10th Street, Menominee, MI · (906) 792-6001'; display: block; font-size: 10pt; margin-top: 8px; }
     }
   </style>
 </head>
 <body>
-
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lbClose">×</button>
-  <button class="lightbox-prev" id="lbPrev">‹</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tattoo photo viewer">
+  <div class="lb-bar">
+    <span class="lb-caption" id="lbCaption"></span>
+    <button class="lightbox-close" id="lbClose" aria-label="Close">×</button>
+  </div>
+  <button class="lightbox-prev" id="lbPrev" aria-label="Previous photo">‹</button>
   <img src="" id="lbImg" alt=""/>
-  <button class="lightbox-next" id="lbNext">›</button>
+  <button class="lightbox-next" id="lbNext" aria-label="Next photo">›</button>
+  <a class="btn-gold lb-cta" id="lbBook" href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener">Book This Artist</a>
 </div>
 
 <!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" id="mobileClose">×</button>
-  <a href="#about" onclick="closeMobile()">About</a>
-  <a href="#artists" onclick="closeMobile()">Artists</a>
-  <a href="#reviews" onclick="closeMobile()">Reviews</a>
-  <a href="#faq" onclick="closeMobile()">FAQ</a>
-  <a href="#aftercare" onclick="closeMobile()">Aftercare</a>
-  <a href="#location" onclick="closeMobile()">Location</a>
-  <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" onclick="closeMobile()">Book Now</a>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">×</button>
+  <a href="#about">About</a>
+  <a href="#artists">Artists</a>
+  <a href="#process">Process</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQ</a>
+  <a href="#aftercare">Aftercare</a>
+  <a href="#location">Location</a>
+  <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="m-book js-vagaro">Book Now</a>
 </div>
 
 <!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo-wrap">
+<nav id="nav" aria-label="Main">
+  <a href="#top" class="logo-wrap" aria-label="Redemption TenFold — back to top">
+    <span class="logo-mark">RT</span>
     <span class="logo-name">Redemption TenFold</span>
   </a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#artists">Artists</a></li>
+    <li><a href="#process">Process</a></li>
     <li><a href="#reviews">Reviews</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#aftercare">Aftercare</a></li>
     <li><a href="#location">Location</a></li>
-    <li><a href="https://www.vagaro.com/redemptiontenfold" target="_blank" class="nav-book">Book Now</a></li>
+    <li><a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="nav-book js-vagaro">Book Now</a></li>
   </ul>
-  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
 
+<main id="main">
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" id="heroBg"></div>
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"><div class="hero-img"></div></div>
   <div class="hero-veil"></div>
   <div class="hero-content">
-<h1>Custom Tattooing.<br><em>Timeless</em><br>Craftsmanship.</h1>
+    <p class="hero-overline">Menominee, Michigan <span class="open-chip" id="openChip" hidden><i class="pulse"></i><span id="openText"></span></span></p>
+    <h1><span class="line"><span>Custom Tattooing.</span></span><span class="line"><span><em>Timeless</em></span></span><span class="line"><span>Craftsmanship.</span></span></h1>
     <p id="hero-p">Redemption TenFold is a collective of award-winning artists in Menominee, Michigan — pushing the standard of the craft with every piece they put on skin.</p>
     <div class="hero-btns">
+      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="btn-solid js-vagaro">Book Your Session</a>
       <a href="#artists" class="btn-gold">Meet the Artists</a>
-      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" class="btn-gold">Book Your Session</a>
     </div>
   </div>
-  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  <a href="#creds" class="hero-scroll" aria-label="Scroll down"><div class="scroll-line"></div><span>Scroll</span></a>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>Black &amp; Grey Realism</span><span class="dot"> ✦ </span>
-    <span>Illustrative Portraits</span><span class="dot"> ✦ </span>
-    <span>Blackwork</span><span class="dot"> ✦ </span>
-    <span>Color</span><span class="dot"> ✦ </span>
-    <span>Fine Line</span><span class="dot"> ✦ </span>
-    <span>Traditional</span><span class="dot"> ✦ </span>
-    <span>Award-Winning Artists</span><span class="dot"> ✦ </span>
-    <span>Black &amp; Grey Realism</span><span class="dot"> ✦ </span>
-    <span>Illustrative Portraits</span><span class="dot"> ✦ </span>
-    <span>Blackwork</span><span class="dot"> ✦ </span>
-    <span>Color</span><span class="dot"> ✦ </span>
-    <span>Fine Line</span><span class="dot"> ✦ </span>
-    <span>Traditional</span><span class="dot"> ✦ </span>
-    <span>Award-Winning Artists</span><span class="dot"> ✦ </span>
+<!-- CREDENTIALS STRIP -->
+<div class="creds-strip" id="creds">
+  <div class="reveal"><strong>Ink Wars</strong><span>1v1 Champion</span></div>
+  <div class="reveal reveal-delay-1"><strong>Since 1986</strong><span>Four decades of craft</span></div>
+  <div class="reveal reveal-delay-2"><strong>CCI Magazine</strong><span>Published work</span></div>
+  <div class="reveal reveal-delay-3"><strong>Villain Arts</strong><span>Convention artist</span></div>
+</div>
+
+<!-- MARQUEE (filled from the styles list in content.json) -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <span>Black &amp; Grey Realism</span><span class="dot">✦</span><span>Color Realism</span><span class="dot">✦</span><span>Illustrative</span><span class="dot">✦</span><span>Portraits</span><span class="dot">✦</span><span>Blackwork</span><span class="dot">✦</span><span>Fine Line</span><span class="dot">✦</span><span>Scar Cover-Ups</span><span class="dot">✦</span>
+    <span>Black &amp; Grey Realism</span><span class="dot">✦</span><span>Color Realism</span><span class="dot">✦</span><span>Illustrative</span><span class="dot">✦</span><span>Portraits</span><span class="dot">✦</span><span>Blackwork</span><span class="dot">✦</span><span>Fine Line</span><span class="dot">✦</span><span>Scar Cover-Ups</span><span class="dot">✦</span>
   </div>
 </div>
 
@@ -413,20 +594,20 @@
     <h2>Built by artists who<br>refuse to <em>stop</em><br>getting better</h2>
     <p>Redemption TenFold came together around one shared principle: every artist under this roof should be pushing the limits of what they're capable of. Not coasting. Not repeating themselves. Pushing.</p>
     <p>We do all styles — black and grey realism, illustrative portraiture, blackwork, color, fine line — and we have artists who've won competitions, been published in national magazines, and earned sponsored pro team placements to prove it.</p>
-    <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" class="btn-gold" style="margin-top:1.5rem;">Book on Vagaro</a>
+    <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="btn-gold js-vagaro" style="margin-top:1.5rem;">Book on Vagaro</a>
   </div>
   <div class="phil-stats reveal-right">
-    <div class="stat-cell reveal reveal-delay-1"><div class="stat-num counter" data-target="3">0</div><div class="stat-lbl">Pro team sponsorships</div></div>
-    <div class="stat-cell reveal reveal-delay-2"><div class="stat-num counter" data-target="2">0</div><div class="stat-lbl">Published artists</div></div>
-    <div class="stat-cell reveal reveal-delay-3"><div class="stat-num">All</div><div class="stat-lbl">Styles covered</div></div>
-    <div class="stat-cell reveal reveal-delay-4"><div class="stat-num" style="font-size:2rem;">1v1</div><div class="stat-lbl">Ink Wars Champion</div></div>
+    <div class="stat-cell"><div class="stat-num counter" data-target="3" data-suffix="">0</div><div class="stat-lbl">Pro team sponsorships</div></div>
+    <div class="stat-cell"><div class="stat-num counter" data-target="2" data-suffix="">0</div><div class="stat-lbl">Published artists</div></div>
+    <div class="stat-cell"><div class="stat-num counter" data-target="1986" data-from="1950" data-plain="1">1986</div><div class="stat-lbl">Tattooing since</div></div>
+    <div class="stat-cell"><div class="stat-num">1v1</div><div class="stat-lbl">Ink Wars Champion</div></div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="about-inner">
-    <p class="about-eyebrow reveal">About the Studio</p>
+    <p class="eyebrow reveal">About the Studio</p>
     <p class="about-intro reveal">At <em>Redemption Tenfold Tattoo</em>, we believe a tattoo should be more than something that looks good — it should be something that <em>means</em> something.</p>
     <div class="about-body" id="about-body">
       <p class="reveal reveal-delay-1">Located in Menominee, Michigan, Redemption Tenfold was built around one simple idea: create a studio where artistry, professionalism, and client experience matter just as much as the finished tattoo. From your first consultation to your final session, our goal is to provide an experience that's comfortable, collaborative, and focused entirely on creating artwork you'll be proud to wear for the rest of your life.</p>
@@ -437,18 +618,7 @@
     <div class="about-styles reveal">
       <h4>Styles We Work In</h4>
       <div class="style-tags" id="style-tags">
-        <span class="style-tag">Black &amp; Grey Realism</span>
-        <span class="style-tag">Color Realism</span>
-        <span class="style-tag">Illustrative</span>
-        <span class="style-tag">Portraits</span>
-        <span class="style-tag">Blackwork</span>
-        <span class="style-tag">Fine Line</span>
-        <span class="style-tag">Chicano</span>
-        <span class="style-tag">Horror</span>
-        <span class="style-tag">Japanese</span>
-        <span class="style-tag">Large-Scale Sleeves</span>
-        <span class="style-tag">Custom Compositions</span>
-        <span class="style-tag">Scar Cover-Ups</span>
+        <span class="style-tag">Black &amp; Grey Realism</span><span class="style-tag">Color Realism</span><span class="style-tag">Illustrative</span><span class="style-tag">Portraits</span><span class="style-tag">Blackwork</span><span class="style-tag">Fine Line</span><span class="style-tag">Chicano</span><span class="style-tag">Horror</span><span class="style-tag">Japanese</span><span class="style-tag">Large-Scale Sleeves</span><span class="style-tag">Custom Compositions</span><span class="style-tag">Scar Cover-Ups</span>
       </div>
     </div>
     <div class="about-closing reveal">
@@ -462,41 +632,38 @@
 <section class="artists" id="artists">
   <div class="artists-header">
     <div class="reveal">
-      <h2>The <em>Artists</em></h2>
-      <p style="margin-top:1rem;">Each artist at Redemption TenFold has built a career worth sitting for. Browse their portfolios and book directly with the one who speaks to your vision.</p>
+      <p class="eyebrow">Choose Your Artist</p>
+      <h2 class="sec-title">The <em>Artists</em></h2>
+      <p>Each artist at Redemption TenFold has built a career worth sitting for. Browse their work and book directly with the one who speaks to your vision.</p>
+    </div>
+    <div class="artist-picker reveal reveal-delay-1">
+      <a class="pick" href="#artist-adam"><img src="images/adamz.jpg" alt="" loading="lazy"/><div><b id="pick-adam-name">Adam Zimmerman</b><small id="pick-adam-title">Co-Owner &amp; Lead Artist</small></div><span class="arrow">↓</span></a>
+      <a class="pick" href="#artist-eric"><img src="images/eric-ebbole.jpg" alt="" loading="lazy"/><div><b id="pick-eric-name">Eric Ebbole</b><small id="pick-eric-title">Co-Owner · Master Artist</small></div><span class="arrow">↓</span></a>
     </div>
   </div>
 
   <!-- ADAM ZIMMERMAN -->
-  <div class="artist-card reveal">
-
-    <!-- Zone 1: Identity -->
-    <div class="artist-identity">
-      <a href="mailto:Tenfoldtattoo@gmail.com" class="book-btn">Contact Adam →</a>
+  <article class="artist-card" id="artist-adam">
+    <div class="artist-identity reveal">
+      <a href="mailto:Tenfoldtattoo@gmail.com" class="book-btn" id="adam-contact">Contact Adam →</a>
       <div class="artist-identity-center">
-        <img class="artist-headshot"
-             src="images/adamz.jpg"
-             alt="Adam Zimmerman"
-             onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=85'"/>
+        <img class="artist-headshot" src="images/adamz.jpg" alt="Adam Zimmerman" loading="lazy"/>
         <div class="artist-id-text">
           <h3 id="adam-name-h3">Adam Zimmerman</h3>
-          <span class="artist-title" id="adam-title-span">Owner &amp; Lead Artist · Ink Wars 1v1 Champion</span>
+          <span class="artist-title" id="adam-title-span">Co-Owner &amp; Lead Artist · Ink Wars 1v1 Champion</span>
         </div>
       </div>
-      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" class="book-btn">Book with Adam →</a>
+      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="book-btn solid js-vagaro">Book with Adam →</a>
     </div>
 
-    <!-- Zone 2: Bio -->
-    <div class="artist-bio-section" id="adam-bio">
-      <p>Adam Zimmerman is the owner and lead artist of Redemption Tenfold Tattoo in Menominee, Michigan. Known for his versatility, Adam has built a reputation for creating custom tattoos that balance technical precision with bold artistic vision. Whether he's producing highly detailed black and grey realism, striking illustrative pieces, blackwork, horror-inspired imagery, portraits, or large-scale custom projects, his focus remains the same — creating tattoos that are built to last and designed specifically for the individual wearing them.</p>
-      <p>Tattooing has always been more than simply applying ink to skin. For Adam, every project begins with understanding the client's story, ideas, and goals before transforming them into artwork that is both visually powerful and personally meaningful. His ability to work comfortably across multiple styles allows each tattoo to be approached on its own merits rather than forcing every client into a single artistic niche.</p>
-      <p>Adam is also experienced in tattooing over scars and trauma-affected skin, helping clients reclaim confidence through thoughtful, customized artwork. These projects require patience, technical knowledge, and careful planning — qualities that have become a defining part of his work.</p>
-      <p>His dedication to the craft has earned recognition throughout the tattoo community. Adam is an award-winning tattoo artist whose work has been featured in <strong style="color:var(--text);font-weight:500;">CCI Magazine</strong> and <strong style="color:var(--text);font-weight:500;">Carnival of Ink Magazine</strong>, and he regularly tattoos at nationally recognized conventions, including events hosted by <strong style="color:var(--text);font-weight:500;">Villain Arts</strong>. He has also been selected to represent several respected professional teams and industry sponsors, reflecting the quality of both his artwork and professionalism.</p>
-      <p>At Redemption Tenfold Tattoo, Adam has created a studio built around craftsmanship, creativity, and client experience. Every tattoo is designed with longevity, readability, and strong composition in mind, ensuring that each piece not only looks impressive when it leaves the studio but continues to age well for years to come.</p>
-      <p>Whether you're planning your first tattoo, a full sleeve, a realism portrait, a scar cover-up, or a large custom project, Adam approaches every appointment with the same commitment to quality, collaboration, and creating artwork that clients are proud to wear for a lifetime.</p>
+    <div class="artist-bio-wrap">
+      <div class="artist-bio-section" id="adam-bio">
+        <p>Adam Zimmerman is the co-owner and lead artist of Redemption Tenfold Tattoo in Menominee, Michigan. Known for his versatility, Adam has built a reputation for creating custom tattoos that balance technical precision with bold artistic vision.</p>
+        <p>Tattooing has always been more than simply applying ink to skin. For Adam, every project begins with understanding the client's story, ideas, and goals before transforming them into artwork that is both visually powerful and personally meaningful.</p>
+      </div>
+      <button class="bio-toggle" type="button" data-bio="adam-bio" aria-expanded="false" hidden><span class="lbl">Read full bio</span> <span class="ic">⌄</span></button>
     </div>
 
-    <!-- Accolades -->
     <div class="artist-footer">
       <div class="artist-creds" id="adam-creds">
         <div class="cred">Ink Wars 1v1 Champion</div>
@@ -510,9 +677,9 @@
       </div>
     </div>
 
-    <!-- Zone 3: Full-width gallery -->
     <div class="artist-gallery-wrap">
-      <div class="artist-gallery four-col" id="adam-gallery" data-artist="adam">
+      <div class="gallery-meta"><span>Selected Work · <b id="adam-count">7</b> pieces</span></div>
+      <div class="artist-gallery" id="adam-gallery" data-artist="Adam Zimmerman">
         <img src="images/adam-p1.jpg" alt="Adam Zimmerman tattoo work"/>
         <img src="images/adam-p2.jpg" alt="Adam Zimmerman tattoo work"/>
         <img src="images/adam-p3.jpg" alt="Adam Zimmerman tattoo work"/>
@@ -521,105 +688,102 @@
         <img src="images/adam-p6.jpg" alt="Adam Zimmerman tattoo work"/>
         <img src="images/adam-p7.jpg" alt="Adam Zimmerman tattoo work"/>
       </div>
-      <a href="https://www.instagram.com/adamzimmerman_redemption10fold/" target="_blank" class="gallery-portfolio-link" id="adam-gallery-link">View Full Portfolio → @adamzimmerman_redemption10fold</a>
+      <div class="gallery-more" id="adam-more" hidden></div>
     </div>
-
-  </div>
+    <a href="https://www.instagram.com/adamzimmerman_redemption10fold/" target="_blank" rel="noopener" class="gallery-portfolio-link" id="adam-gallery-link">View Full Portfolio → @adamzimmerman_redemption10fold</a>
+  </article>
 
   <!-- ERIC EBBOLE -->
-  <div class="artist-card reveal">
-
-    <!-- Zone 1: Identity -->
-    <div class="artist-identity">
-      <a href="mailto:Ebboleeric1@gmail.com" class="book-btn">Contact Eric →</a>
+  <article class="artist-card" id="artist-eric">
+    <div class="artist-identity reveal">
+      <a href="mailto:Ebboleeric1@gmail.com" class="book-btn" id="eric-contact">Contact Eric →</a>
       <div class="artist-identity-center">
-        <img class="artist-headshot"
-             src="images/eric-ebbole.jpg"
-             alt="Eric Ebbole"
-             onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=85'"/>
+        <img class="artist-headshot" src="images/eric-ebbole.jpg" alt="Eric Ebbole" loading="lazy"/>
         <div class="artist-id-text">
           <h3 id="eric-name-h3">Eric Ebbole</h3>
-          <span class="artist-title" id="eric-title-span">Master Artist · 38+ Years in the Industry</span>
+          <span class="artist-title" id="eric-title-span">Co-Owner - Master Artist · Tattooing Since 1986</span>
         </div>
       </div>
-      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" class="book-btn">Book with Eric →</a>
+      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="book-btn solid js-vagaro">Book with Eric →</a>
     </div>
 
-    <!-- Zone 2: Bio -->
-    <div class="artist-bio-section" id="eric-bio">
-      <p>Eric Ebbole was introduced to tattooing by his father, Electric Ed Ebbole, learning the craft at an early age before launching his professional career in the fall of 1986 at Gulf Coast Tattoos in Mobile, Alabama. What began as a family trade quickly became a lifelong calling — and nearly four decades later, Eric stands as one of the most traveled, most respected, and most technically complete tattoo artists working today.</p>
-      <p>His career has taken him to studios and conventions across Atlanta, Florida, California, Minnesota, Ohio, Texas, Amsterdam, and Germany. Along the way he built relationships with some of the most influential figures in the industry, including Paul Rogers, Jack Armstrong, Don Nolan, Mike Dorsey, Shaun Anderson, and Kore Flatmoe. That depth of exposure — different markets, different styles, different schools of thought — shaped an artist with genuine range and no blind spots.</p>
-      <p>Eric works confidently in black and grey and full color across all sizes and genres. Whether the piece calls for sweeping realism, tightly executed traditional work, or something entirely custom, he approaches it with the same calm precision that comes only from four decades of doing this at a high level. His fluency across styles means clients aren't forced into a box — he works with the vision, not against it.</p>
-      <p>In 1995, Eric co-founded Artrageous Ink alongside David Theeke and Rob Jensen, helping build a studio that became one of the most respected shops in the region. His presence at Redemption TenFold brings that same founding-artist energy — a master of the craft who still shows up every day to push himself and the people around him.</p>
-      <p>If you're looking for an artist with the kind of experience that can't be faked, the kind that comes from tattooing through every trend and outlasting every wave, Eric Ebbole is that artist. Book early. He's worth the wait.</p>
+    <div class="artist-bio-wrap">
+      <div class="artist-bio-section" id="eric-bio">
+        <p>Eric Ebbole is Co-Owner of Redemption Tenfold. Eric was introduced to tattooing by his father, Electric Ed Ebbole, learning the craft at an early age before launching his professional career in the fall of 1986 at Gulf Coast Tattoos in Mobile, Alabama.</p>
+        <p>His career has taken him to studios and conventions across Atlanta, Florida, California, Minnesota, Ohio, Texas, Amsterdam, and Germany.</p>
+      </div>
+      <button class="bio-toggle" type="button" data-bio="eric-bio" aria-expanded="false" hidden><span class="lbl">Read full bio</span> <span class="ic">⌄</span></button>
     </div>
 
-    <!-- Accolades -->
     <div class="artist-footer">
       <div class="artist-creds" id="eric-creds">
-        <div class="cred">38+ years tattooing professionally</div>
+        <div class="cred">Tattooing since 1986</div>
         <div class="cred">Co-founder, Artrageous Ink (1995)</div>
         <div class="cred">Trained alongside Paul Rogers, Jack Armstrong &amp; Don Nolan</div>
         <div class="cred">International experience — US, Amsterdam &amp; Germany</div>
-        <div class="cred">Black &amp; grey · Color · All styles</div>
       </div>
     </div>
 
-    <!-- Zone 3: Full-width gallery -->
     <div class="artist-gallery-wrap">
-      <div class="artist-gallery" id="eric-gallery" data-artist="eric">
-        <img src="images/eric-1.jpg" alt="Rhino portrait — Eric Ebbole" onerror="this.src='https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=900&q=85'"/>
-        <img src="images/eric-2.jpg" alt="Lady Justice — Eric Ebbole" onerror="this.src='https://images.unsplash.com/photo-1542856204-00101eb6def4?w=900&q=85'"/>
-        <img src="images/eric-3.jpg" alt="Chest piece — Eric Ebbole" onerror="this.src='https://images.unsplash.com/photo-1590246815117-cf3c1e11c26e?w=900&q=85'"/>
-        <img src="images/eric-4.jpg" alt="Angel &amp; devil leg pieces — Eric Ebbole" onerror="this.src='https://images.unsplash.com/photo-1604881991720-f91add269bed?w=900&q=85'"/>
-        <img src="images/eric-5.jpg" alt="Four Horsemen back piece — Eric Ebbole" onerror="this.src='https://images.unsplash.com/photo-1531389282328-b0f24f94b6c9?w=900&q=85'"/>
-        <img src="images/eric-6.jpg" alt="Eric Ebbole tattoo work" onerror="this.src='https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=900&q=85'"/>
+      <div class="gallery-meta"><span>Selected Work · <b id="eric-count">5</b> pieces</span></div>
+      <div class="artist-gallery" id="eric-gallery" data-artist="Eric Ebbole">
+        <img src="images/eric-1.jpg" alt="Eric Ebbole tattoo work"/>
+        <img src="images/eric-3.jpg" alt="Eric Ebbole tattoo work"/>
+        <img src="images/eric-4.jpg" alt="Eric Ebbole tattoo work"/>
+        <img src="images/eric-5.jpg" alt="Eric Ebbole tattoo work"/>
+        <img src="images/eric6.png" alt="Eric Ebbole tattoo work"/>
       </div>
-      <a href="https://photos.app.goo.gl/Q1a75FdypFjDn97VA" target="_blank" class="gallery-portfolio-link" id="eric-gallery-link">View Full Portfolio → Google Photos</a>
+      <div class="gallery-more" id="eric-more" hidden></div>
     </div>
-
-
-  </div>
-
+    <a href="https://photos.app.goo.gl/Q1a75FdypFjDn97VA" target="_blank" rel="noopener" class="gallery-portfolio-link" id="eric-gallery-link">View Full Portfolio → Google Photos</a>
+  </article>
 </section>
 
-<!-- REVIEWS -->
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-head">
+    <div class="reveal">
+      <p class="eyebrow">How It Works</p>
+      <h2 class="sec-title">From idea to <em>skin</em></h2>
+    </div>
+    <p class="reveal reveal-delay-1">No guesswork, no pressure. Here's what to expect from the first message to a fully healed piece.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal reveal-delay-1"><div class="step-dot">01</div><h4>Reach Out</h4><p>Book through Vagaro, call, email or message us on Facebook. Tell us what you have in mind — a finished concept or just a feeling.</p></div>
+    <div class="step reveal reveal-delay-2"><div class="step-dot">02</div><h4>Consult &amp; Design</h4><p>We talk through placement, size, style and meaning, then build a custom design around you. Reference photos welcome — we never copy.</p></div>
+    <div class="step reveal reveal-delay-3"><div class="step-dot">03</div><h4>Your Session</h4><p>A deposit holds your appointment and goes toward the final price. Come rested, fed and hydrated — we'll handle the rest.</p></div>
+    <div class="step reveal reveal-delay-4"><div class="step-dot">04</div><h4>Heal &amp; Wear It</h4><p>You'll leave with clear aftercare instructions, and we're a call away while it heals. Touch-ups are scheduled if needed.</p></div>
+  </div>
+</section>
+
+<!-- STUDIO REEL -->
+<section class="reel" id="studio">
+  <div class="reel-text reveal-left">
+    <p class="eyebrow">Fresh From the Chair</p>
+    <h2 class="sec-title">Detail you have to<br>see <em>in motion</em></h2>
+    <p>Photos flatten a tattoo. On skin, under light, the shading and depth come alive. This is the kind of black and grey work that leaves our studio every week.</p>
+    <a href="https://www.instagram.com/redemptiontenfold/" target="_blank" rel="noopener" class="btn-gold" id="reel-ig">More on Instagram</a>
+  </div>
+  <div class="reel-frame reveal-right">
+    <video id="reelVideo" src="images/studio-reel.mp4" poster="images/studio-reel-poster.jpg" muted loop playsinline preload="none" aria-label="Short video of a black and grey leopard tattoo"></video>
+    <span class="reel-tag"><i></i>Studio Reel</span>
+  </div>
+</section>
+
+<!-- REVIEWS (shows real reviews from content.json "reviews" when added; otherwise a review invite) -->
 <section class="reviews" id="reviews">
   <div class="reviews-header reveal">
-    <div><h2>What clients <em>say</em></h2></div>
-    <div class="reviews-meta">
-      <div class="reviews-score">5.0</div>
-      <div class="reviews-stars">★★★★★</div>
-      <div class="reviews-count">94% Recommend · Facebook Reviews</div>
-    </div>
+    <div><p class="eyebrow">Client Reviews</p><h2 class="sec-title">What clients <em>say</em></h2></div>
   </div>
-  <div class="reviews-grid">
-    <div class="review-card reveal reveal-delay-1">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Adam is an absolute master of black and grey. I drove in from Green Bay for this piece and it was worth every mile. The detail work is unlike anything I've seen locally — strangers stop me on the street to ask about it."</p>
-      <div class="review-author">
-        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80" class="review-avatar" alt=""/>
-        <div><div class="review-name">Jake M.</div><div class="review-date">2 months ago</div></div>
-      </div>
-      <div class="review-source"><span class="g-dot"></span> Facebook Review</div>
+  <div class="reviews-grid" id="reviews-grid" hidden></div>
+  <div class="reviews-cta reveal" id="reviews-cta">
+    <div>
+      <h3>The best proof is <em>on skin</em> — and in our reviews.</h3>
+      <p>Read what clients have said about their experience at Redemption TenFold, or sat with us recently? Tell others how it went — it means the world to a local studio.</p>
     </div>
-    <div class="review-card reveal reveal-delay-2">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Eric did a full color sleeve section for me and the man is a machine. Decades of experience and it shows in every single line. Calm, precise, zero ego — just pure craft. I'll be back every time."</p>
-      <div class="review-author">
-        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&q=80" class="review-avatar" alt=""/>
-        <div><div class="review-name">Lexi T.</div><div class="review-date">3 months ago</div></div>
-      </div>
-      <div class="review-source"><span class="g-dot"></span> Facebook Review</div>
-    </div>
-    <div class="review-card reveal reveal-delay-3">
-      <div class="review-stars">★★★★★</div>
-      <p class="review-text">"Don't let the Menominee address fool you — this studio operates at a level you'd expect in a major city. Award-winning for a reason. I've sent four friends here. Not one complaint among them."</p>
-      <div class="review-author">
-        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" class="review-avatar" alt=""/>
-        <div><div class="review-name">Marcus D.</div><div class="review-date">5 months ago</div></div>
-      </div>
-      <div class="review-source"><span class="g-dot"></span> Facebook Review</div>
+    <div class="actions">
+      <a href="https://www.facebook.com/p/Redemption-TenFold-61557218847633/reviews" target="_blank" rel="noopener" class="btn-solid js-facebook-reviews">Read Facebook Reviews</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Redemption+TenFold+Tattoo+1112+10th+Street+Menominee+MI" target="_blank" rel="noopener" class="btn-gold">Find Us on Google</a>
     </div>
   </div>
 </section>
@@ -627,47 +791,26 @@
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="faq-header reveal">
-    <h2>Frequently asked <em>questions</em></h2>
-    <p style="margin-top:0.75rem;">Everything you need to know before you book.</p>
+    <p class="eyebrow">Good to Know</p>
+    <h2 class="sec-title">Frequently asked <em>questions</em></h2>
+    <p>Everything you need to know before you book. Still have a question? Just ask.</p>
+    <a href="tel:+19067926001" class="btn-gold js-phone-link">Call the Studio</a>
   </div>
   <div class="faq-list" id="faq-list">
-    <div class="faq-item">
-      <div class="faq-q"><h4>How do I book an appointment?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Book directly through our Vagaro page at vagaro.com/redemptiontenfold, message us on Facebook, call (906) 792-6001, or email Tenfoldtattoo@gmail.com. We recommend booking as early as possible — our artists' schedules fill quickly and we want to give every project the time it deserves.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>Do you take walk-ins?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Walk-in availability varies day to day. For the best experience — and to ensure you get the artist and the time your piece needs — we strongly recommend booking in advance. Check our Vagaro page or reach out to see what's available.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>What styles do you specialize in?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Redemption TenFold covers the full range: Black &amp; Grey Realism, Illustrative Portraiture, Blackwork, Color, and Fine Line. Our artists have earned national recognition — magazine publications, sponsored pro team placements, and competition wins. Whatever you're after, we have someone who's made it their craft.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>How much does a tattoo cost?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Pricing depends on size, complexity, placement, and the artist. Reach out with your idea and we'll give you an honest estimate before you commit. Quality work is never the cheapest option — but it's always the most worth it.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>Is a deposit required?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Yes, a deposit is required to hold your appointment. It applies toward the final cost of your tattoo. The deposit is non-refundable for cancellations but transferable to a rescheduled appointment with adequate notice. Contact us directly for specifics.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>Can I bring reference photos?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Absolutely — reference photos help a lot. You don't need a finished concept; even a feeling, a mood, or an image that resonates gives your artist a direction to work from. Our artists don't copy other tattoos, but references establish scale, tone, and intention.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q"><h4>What should I do to prepare for my session?</h4><span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>Sleep well the night before. Eat a full meal 2–3 hours prior. Stay hydrated in the days leading up — not just the morning of. Wear clothing that allows easy access to the area being tattooed. Avoid alcohol for 24 hours beforehand. Don't apply numbing cream without checking with your artist first.</p></div>
-    </div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false"><h4>How do I book an appointment?</h4><span class="faq-icon">+</span></button><div class="faq-a"><p>Book directly through our Vagaro page at vagaro.com/redemptiontenfold, message us on Facebook, call (906) 792-6001, or email Tenfoldtattoo@gmail.com.</p></div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false"><h4>Do you take walk-ins?</h4><span class="faq-icon">+</span></button><div class="faq-a"><p>Walk-in availability varies day to day. For the best experience we strongly recommend booking in advance.</p></div></div>
   </div>
 </section>
 
 <!-- AFTERCARE -->
 <section class="aftercare" id="aftercare">
-  <div class="aftercare-header reveal">
-    <p class="eyebrow">Post-Session Care</p>
-    <h2>Protecting your <em>investment</em></h2>
-    <p style="margin-top:0.75rem; font-size:0.84rem; color:var(--muted); max-width:600px; line-height:1.9;">How you care for the work in the first two weeks determines how it looks for the rest of your life.</p>
+  <div class="aftercare-header">
+    <div class="reveal">
+      <p class="eyebrow">Post-Session Care</p>
+      <h2 class="sec-title">Protecting your <em>investment</em></h2>
+      <p class="sub">How you care for the work in the first two weeks determines how it looks for the rest of your life.</p>
+    </div>
+    <button class="btn-gold print-btn reveal" type="button" id="printAftercare">Print Aftercare Card</button>
   </div>
   <div class="aftercare-grid">
     <div class="care-card reveal reveal-delay-1">
@@ -686,255 +829,423 @@
       <p>Once fully healed (3–4 weeks), apply SPF 50+ sunscreen whenever the tattoo is exposed to sun — UV is the number one cause of fading. Keep skin moisturized year-round. Avoid prolonged chlorine or saltwater exposure. Schedule a touch-up 8–10 weeks out if needed.</p>
     </div>
   </div>
-  <div class="aftercare-warning reveal" style="margin-top:3rem;">
-    <p><strong>Watch for these warning signs:</strong> Minor redness and swelling in the first 48 hours is normal. Excessive swelling, discharge, a spreading rash, or fever are signs of infection — seek medical attention promptly. <strong>Don't hesitate to reach us</strong> at <a href="mailto:Tenfoldtattoo@gmail.com" style="color:var(--gold);text-decoration:none;">Tenfoldtattoo@gmail.com</a> or <a href="tel:+19067926001" style="color:var(--gold);text-decoration:none;">(906) 792-6001</a> with any questions about your healing.</p>
+  <div class="aftercare-warning reveal">
+    <p><strong>Watch for these warning signs:</strong> Minor redness and swelling in the first 48 hours is normal. Excessive swelling, discharge, a spreading rash, or fever are signs of infection — seek medical attention promptly. <strong>Don't hesitate to reach us</strong> at <a href="mailto:Tenfoldtattoo@gmail.com" class="js-email-link">Tenfoldtattoo@gmail.com</a> or <a href="tel:+19067926001" class="js-phone-link">(906) 792-6001</a> with any questions about your healing.</p>
   </div>
 </section>
 
 <!-- LOCATION + MAP -->
 <section class="location" id="location">
   <div class="location-map">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2893.0!2d-87.6144!3d45.1077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4d54e3b6d6e0a0a1%3A0x0!2s1112+10th+St%2C+Menominee%2C+MI+49858!5e0!3m2!1sen!2sus!4v1700000000001!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe title="Map to Redemption TenFold Tattoo" src="https://maps.google.com/maps?q=1112%2010th%20Street%2C%20Menominee%2C%20MI%2049858&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-pin">✦ Redemption TenFold</div>
   </div>
   <div class="location-info">
-    <p class="eyebrow reveal">Find Us</p>
-    <h2 class="reveal">Menominee,<br><em>Michigan</em></h2>
+    <div class="reveal">
+      <p class="eyebrow">Find Us</p>
+      <h2 class="sec-title">Menominee,<br><em>Michigan</em></h2>
+    </div>
     <div class="location-details reveal">
       <div class="loc-row"><span class="k">Address</span><span class="v" id="loc-address">1112 10th Street<br>Menominee, MI 49858</span></div>
       <div class="loc-row"><span class="k">Hours</span><span class="v" id="loc-hours">Tue – Sat · 10am – 6pm<br>Sun &amp; Mon · Closed</span></div>
       <div class="loc-row"><span class="k">Phone</span><span class="v"><a href="tel:+19067926001" id="loc-phone">(906) 792-6001</a></span></div>
       <div class="loc-row"><span class="k">Email</span><span class="v"><a href="mailto:Tenfoldtattoo@gmail.com" id="loc-email">Tenfoldtattoo@gmail.com</a></span></div>
-      <div class="loc-row"><span class="k">Book Online</span><span class="v"><a href="https://www.vagaro.com/redemptiontenfold" target="_blank" id="loc-vagaro">vagaro.com/redemptiontenfold</a></span></div>
+      <div class="loc-row"><span class="k">Book Online</span><span class="v"><a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" id="loc-vagaro">vagaro.com/redemptiontenfold</a></span></div>
     </div>
-    <a href="https://maps.google.com/?q=1112+10th+St+Menominee+MI+49858" target="_blank" class="directions-btn reveal">Get Directions →</a>
+    <div class="loc-actions reveal">
+      <a href="https://maps.google.com/?q=1112+10th+St+Menominee+MI+49858" target="_blank" rel="noopener" class="btn-solid js-directions">Get Directions →</a>
+      <a href="tel:+19067926001" class="btn-gold js-phone-link">Call Now</a>
+    </div>
   </div>
 </section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-bg" aria-hidden="true"></div>
+  <div class="reveal">
+    <p class="eyebrow">Your Next Piece</p>
+    <h2>Wear something <em>worth</em><br>the wait.</h2>
+    <p>Schedules fill quickly. Lock in your consultation and start building a tattoo that's entirely yours.</p>
+    <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="btn-solid js-vagaro">Book Your Session</a>
+  </div>
+</section>
+</main>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
       <span class="f-logo">Redemption TenFold</span>
-      <p>A collective of award-winning tattoo artists in Menominee, Michigan. All styles. One standard. Book at vagaro.com/redemptiontenfold.</p>
+      <p>A collective of award-winning tattoo artists in Menominee, Michigan. All styles. One standard.</p>
     </div>
     <div class="footer-col">
       <h5>Navigate</h5>
       <a href="#artists">Artists</a>
+      <a href="#process">Process</a>
       <a href="#reviews">Client Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#aftercare">Aftercare</a>
-      <a href="#location">Location</a>
-      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank">Book Now</a>
+      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="js-vagaro">Book Now</a>
+    </div>
+    <div class="footer-col">
+      <h5>Hours</h5>
+      <p id="foot-hours-open">Tue – Sat · 10am – 6pm</p>
+      <p id="foot-hours-closed">Sun &amp; Mon · Closed</p>
     </div>
     <div class="footer-col">
       <h5>Contact</h5>
-      <a href="tel:+19067926001">(906) 792-6001</a>
-      <a href="mailto:Tenfoldtattoo@gmail.com">Tenfoldtattoo@gmail.com</a>
-      <p>1112 10th Street</p>
-      <p>Menominee, MI 49858</p>
+      <a href="tel:+19067926001" class="js-phone-link js-phone-text">(906) 792-6001</a>
+      <a href="mailto:Tenfoldtattoo@gmail.com" class="js-email-link js-email-text">Tenfoldtattoo@gmail.com</a>
+      <p id="foot-addr1">1112 10th Street</p>
+      <p id="foot-addr2">Menominee, MI 49858</p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2025 Redemption TenFold · 1112 10th St · Menominee, MI 49858 · All rights reserved</p>
+    <p>&copy; <span id="year">2026</span> Redemption TenFold · Menominee, MI · All rights reserved</p>
     <div class="footer-social">
-      <a href="https://www.instagram.com/redemptiontenfold/" target="_blank">Instagram</a>
-      <a href="https://www.facebook.com/p/Redemption-TenFold-61557218847633/" target="_blank">Facebook</a>
-      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank">Vagaro</a>
+      <a href="https://www.instagram.com/redemptiontenfold/" target="_blank" rel="noopener" aria-label="Instagram" class="js-instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+      <a href="https://www.facebook.com/p/Redemption-TenFold-61557218847633/" target="_blank" rel="noopener" aria-label="Facebook" class="js-facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
+      <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" aria-label="Book on Vagaro" class="js-vagaro"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg></a>
     </div>
   </div>
 </footer>
 
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- Mobile quick-action bar -->
+<div class="mobile-bar" id="mobileBar">
+  <a href="tel:+19067926001" class="js-phone-link"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a href="https://maps.google.com/?q=1112+10th+St+Menominee+MI+49858" target="_blank" rel="noopener" class="js-directions"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a>
+  <a href="https://www.vagaro.com/redemptiontenfold" target="_blank" rel="noopener" class="book js-vagaro">Book Now</a>
+</div>
+
 <script>
-  // Cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
-  (function animRing(){ rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
-  document.querySelectorAll('a,button,.faq-q,.artist-gallery img').forEach(el => {
-    el.addEventListener('mouseenter',()=>{ cursor.style.transform='translate(-50%,-50%) scale(2.5)'; ring.style.width='60px'; ring.style.height='60px'; });
-    el.addEventListener('mouseleave',()=>{ cursor.style.transform='translate(-50%,-50%) scale(1)'; ring.style.width='36px'; ring.style.height='36px'; });
-  });
+/* ════════════════════════════════════════════════════════════
+   Redemption TenFold — page behavior
+   Content (text, photos, hours, contact) comes from content.json,
+   which the admin editor at /admin updates. The HTML above is only
+   a fallback in case content.json can't load.
+   ════════════════════════════════════════════════════════════ */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const esc = s => { const d = document.createElement('div'); d.appendChild(document.createTextNode(s || '')); return d.innerHTML; };
+  const setText = (id, t) => { const el = document.getElementById(id); if (el && t) el.textContent = t; };
 
-  // Nav scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
-
-  // Hero parallax
-  const heroBg = document.getElementById('heroBg');
-  window.addEventListener('scroll', () => { if(window.scrollY < window.innerHeight) heroBg.style.transform=`translateY(${window.scrollY*0.35}px)`; });
-
-  // Mobile menu
-  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
-  document.getElementById('mobileClose').addEventListener('click', closeMobile);
-  function closeMobile(){ document.getElementById('mobileMenu').classList.remove('open'); }
-
-  // Scroll reveal
-  const obs = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold:0.08, rootMargin:'0px 0px -50px 0px' });
-  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => obs.observe(el));
-
-  // Counters
-  const cObs = new IntersectionObserver(entries => entries.forEach(e => {
-    if(e.isIntersecting && !e.target.dataset.done){
-      e.target.dataset.done=true;
-      const t=parseInt(e.target.dataset.target), dur=1800, s=performance.now();
-      (function tick(now){ const p=Math.min((now-s)/dur,1), v=1-Math.pow(1-p,3); e.target.textContent=Math.floor(v*t)+(t>2?'+':''); if(p<1) requestAnimationFrame(tick); })(s);
-    }
-  }), {threshold:0.5});
-  document.querySelectorAll('.counter').forEach(el => cObs.observe(el));
-
-  // FAQ
-  document.querySelectorAll('.faq-q').forEach(q => {
-    q.addEventListener('click', () => {
-      const item=q.parentElement, open=item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
-      if(!open) item.classList.add('open');
-    });
-  });
-
-  // Lightbox — scoped per gallery so artists don't mix
-  let lbImgs=[], lbCur=0;
-  const lbImg=document.getElementById('lbImg'), lb=document.getElementById('lightbox');
-  function initLightbox(){
-    document.querySelectorAll('.artist-gallery').forEach(gallery => {
-      const imgs=Array.from(gallery.querySelectorAll('img'));
-      imgs.forEach((img,i)=>{
-        img.onclick=()=>{ lbImgs=imgs.map(m=>m.src); lbCur=i; lbImg.src=lbImgs[i]; lb.classList.add('open'); document.body.style.overflow='hidden'; };
-      });
+  /* ── Custom cursor (mouse users only) ── */
+  const cursor = $('#cursor'), ring = $('#cursorRing');
+  if (finePointer && !reduceMotion) {
+    document.body.classList.add('has-cursor');
+    let mx = -50, my = -50, rx = -50, ry = -50;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+    (function anim() { rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(anim); })();
+    document.addEventListener('mouseover', e => {
+      const gal = e.target.closest('.g-item');
+      const hot = e.target.closest('a,button,.faq-q');
+      ring.classList.toggle('view', !!gal);
+      cursor.style.transform = (hot && !gal) ? 'translate(-50%,-50%) scale(2.5)' : 'translate(-50%,-50%) scale(1)';
+      cursor.style.opacity = gal ? '0' : '1';
     });
   }
-  initLightbox();
-  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow=''; }
-  document.getElementById('lbClose').addEventListener('click',closeLb);
-  document.getElementById('lbPrev').addEventListener('click',()=>{ lbCur=(lbCur-1+lbImgs.length)%lbImgs.length; lbImg.src=lbImgs[lbCur]; });
-  document.getElementById('lbNext').addEventListener('click',()=>{ lbCur=(lbCur+1)%lbImgs.length; lbImg.src=lbImgs[lbCur]; });
-  lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
-  document.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') document.getElementById('lbPrev').click(); if(e.key==='ArrowRight') document.getElementById('lbNext').click(); });
-</script>
 
-<script>
-// ── CONTENT LOADER — pulls from content.json and updates DOM ──
-(async function loadContent() {
-  try {
-    const res = await fetch('content.json?v=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    const c = await res.json();
+  /* ── Scroll effects: nav, progress bar, parallax, back-to-top, mobile bar ── */
+  const nav = $('#nav'), heroBg = $('#heroBg'), prog = $('#progress'), toTop = $('#toTop'), mBar = $('#mobileBar');
+  let ticking = false;
+  function onScroll() {
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 60);
+    prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    if (!reduceMotion && y < innerHeight) heroBg.style.transform = `translateY(${y * 0.35}px)`;
+    toTop.classList.toggle('show', y > innerHeight * 1.2);
+    mBar.classList.toggle('show', y > innerHeight * 0.6);
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-    // Hero
-    if (c.hero?.subtext) set('hero-p', c.hero.subtext);
+  /* ── Highlight the nav link for the section on screen ── */
+  const navLinks = $$('.nav-links a[href^="#"]');
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['about','artists','process','reviews','faq','aftercare','location'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-    // About body paragraphs
+  /* ── Mobile menu ── */
+  const menu = $('#mobileMenu');
+  const openMenu = () => { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; };
+  const closeMenu = () => { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+  $('#hamburger').addEventListener('click', openMenu);
+  $('#mobileClose').addEventListener('click', closeMenu);
+  $$('a', menu).forEach(a => a.addEventListener('click', closeMenu));
+  window.closeMobile = closeMenu;
+
+  /* ── Scroll reveal ── */
+  const revealObs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  const watchReveals = () => $$('.reveal:not(.visible),.reveal-left:not(.visible),.reveal-right:not(.visible)').forEach(el => revealObs.observe(el));
+  watchReveals();
+
+  /* ── Number counters ── */
+  const cObs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting || e.target.dataset.done) return;
+    e.target.dataset.done = 1;
+    const t = +e.target.dataset.target, from = +(e.target.dataset.from || 0), dur = 1800, s = performance.now();
+    if (reduceMotion) { e.target.textContent = t; return; }
+    (function tick(now) { const p = Math.min((now - s) / dur, 1), v = 1 - Math.pow(1 - p, 3); e.target.textContent = Math.round(from + v * (t - from)); if (p < 1) requestAnimationFrame(tick); })(s);
+  }), { threshold: 0.5 });
+  $$('.counter').forEach(el => cObs.observe(el));
+
+  /* ── FAQ accordion (smooth, any answer length) ── */
+  function bindFaq(list) {
+    $$('.faq-q', list).forEach(q => q.addEventListener('click', () => {
+      const item = q.parentElement, isOpen = item.classList.contains('open');
+      $$('.faq-item.open', list).forEach(i => { i.classList.remove('open'); $('.faq-a', i).style.height = '0px'; $('.faq-q', i).setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) { item.classList.add('open'); const a = $('.faq-a', item); a.style.height = a.scrollHeight + 'px'; q.setAttribute('aria-expanded', 'true'); }
+    }));
+  }
+  bindFaq($('#faq-list'));
+  addEventListener('resize', () => $$('.faq-item.open .faq-a').forEach(a => a.style.height = a.scrollHeight + 'px'));
+
+  /* ── Galleries: masonry tiles, lazy load, "show all", lightbox ── */
+  const SHOW_FIRST = 8;
+  function buildGallery(gallery, photos, artistName) {
+    const srcs = photos || $$('img', gallery).map(i => i.getAttribute('src'));
+    gallery.classList.toggle('three-col', srcs.length <= 6);
+    gallery.innerHTML = srcs.map((src, i) =>
+      `<button type="button" class="g-item${i >= SHOW_FIRST ? ' hidden-item' : ''}" data-i="${i}" aria-label="View ${esc(artistName)} tattoo ${i + 1} of ${srcs.length}">` +
+      `<img src="${esc(src)}" alt="${esc(artistName)} tattoo work" loading="lazy" decoding="async"/><span class="zoom" aria-hidden="true">+</span></button>`
+    ).join('');
+    $$('img', gallery).forEach(img => {
+      const done = () => img.classList.add('loaded');
+      if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done);
+      img.addEventListener('error', () => img.closest('.g-item').remove()); // hide any missing photo instead of showing a broken box
+    });
+    $$('.g-item', gallery).forEach(b => b.addEventListener('click', () => openLb(gallery, +b.dataset.i)));
+    const key = gallery.id.replace('-gallery', '');
+    const count = document.getElementById(key + '-count'); if (count) count.textContent = srcs.length;
+    const more = document.getElementById(key + '-more');
+    if (more) {
+      if (srcs.length > SHOW_FIRST) {
+        more.hidden = false;
+        more.innerHTML = `<button type="button" class="btn-gold">Show all ${srcs.length} pieces</button>`;
+        more.firstChild.addEventListener('click', () => { $$('.hidden-item', gallery).forEach(el => el.classList.remove('hidden-item')); more.hidden = true; });
+      } else more.hidden = true;
+    }
+  }
+  $$('.artist-gallery').forEach(g => buildGallery(g, null, g.dataset.artist));
+
+  const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCaption');
+  let lbList = [], lbCur = 0, lbArtist = '', lastFocus = null;
+  function showLb(i) {
+    lbCur = (i + lbList.length) % lbList.length;
+    lbImg.classList.add('swap');
+    const next = new Image(); next.src = lbList[lbCur];
+    const apply = () => { lbImg.src = lbList[lbCur]; lbImg.alt = lbArtist + ' tattoo ' + (lbCur + 1); lbImg.classList.remove('swap'); };
+    next.complete ? setTimeout(apply, 120) : (next.onload = next.onerror = apply);
+    lbCap.innerHTML = `<b>${esc(lbArtist)}</b> &nbsp;·&nbsp; ${lbCur + 1} / ${lbList.length}`;
+    [lbCur + 1, lbCur - 1].forEach(j => { const p = new Image(); p.src = lbList[(j + lbList.length) % lbList.length]; });
+  }
+  function openLb(gallery, i) {
+    lbList = $$('.g-item img', gallery).map(m => m.getAttribute('src'));
+    lbArtist = gallery.dataset.artist || '';
+    const first = lbArtist.split(' ')[0];
+    $('#lbBook').textContent = first ? `Book with ${first}` : 'Book Now';
+    lastFocus = document.activeElement;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    showLb(i); $('#lbClose').focus();
+  }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', () => showLb(lbCur - 1));
+  $('#lbNext').addEventListener('click', () => showLb(lbCur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showLb(lbCur - 1);
+    if (e.key === 'ArrowRight') showLb(lbCur + 1);
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 45) showLb(lbCur + (dx < 0 ? 1 : -1)); tx = null; });
+
+  /* ── Artist bios: show the first 2 paragraphs, "Read full bio" for the rest ── */
+  function setupBio(id, paras) {
+    const bio = document.getElementById(id); if (!bio) return;
+    if (paras) bio.innerHTML = paras.map((p, i) => `<p${i >= 2 ? ' class="extra"' : ''}>${esc(p)}</p>`).join('');
+    const btn = $(`.bio-toggle[data-bio="${id}"]`);
+    const hasExtra = $$('p.extra', bio).length > 0;
+    if (!btn) return;
+    btn.hidden = !hasExtra;
+    if (!hasExtra) return;
+    bio.classList.add('collapsed');
+    btn.onclick = () => {
+      const open = bio.classList.toggle('collapsed') === false;
+      btn.setAttribute('aria-expanded', open);
+      $('.lbl', btn).textContent = open ? 'Show less' : 'Read full bio';
+      if (!open) bio.closest('.artist-card').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+  }
+
+  /* ── Studio reel: play only while on screen ── */
+  const vid = $('#reelVideo');
+  if (vid) {
+    const vObs = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { if (vid.preload === 'none') vid.preload = 'auto'; if (!reduceMotion) vid.play().catch(() => {}); }
+      else vid.pause();
+    }), { threshold: 0.35 });
+    vObs.observe(vid);
+  }
+
+  /* ── Print aftercare card ── */
+  $('#printAftercare').addEventListener('click', () => {
+    document.body.classList.add('print-aftercare');
+    $$('#aftercare .reveal').forEach(el => el.classList.add('visible'));
+    window.print();
+    setTimeout(() => document.body.classList.remove('print-aftercare'), 500);
+  });
+
+  /* ── "Open now" chip — reads the hours text, e.g. "Tue – Sat · 10am – 6pm" ── */
+  function updateOpenChip(hoursText) {
+    const chip = $('#openChip'), txt = $('#openText');
+    try {
+      const D = ['sun','mon','tue','wed','thu','fri','sat'];
+      const m = (hoursText || '').toLowerCase().match(/(sun|mon|tue|wed|thu|fri|sat)\w*\s*[–—-]\s*(sun|mon|tue|wed|thu|fri|sat)\w*.*?(\d{1,2})(?::(\d\d))?\s*(am|pm)\s*[–—-]\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/);
+      if (!m) { chip.hidden = true; return; }
+      const to24 = (h, min, ap) => ((+h % 12) + (ap === 'pm' ? 12 : 0)) * 60 + (+min || 0);
+      const d1 = D.indexOf(m[1]), d2 = D.indexOf(m[2]);
+      const openM = to24(m[3], m[4], m[5]), closeM = to24(m[6], m[7], m[8]);
+      const days = []; for (let d = d1; ; d = (d + 1) % 7) { days.push(d); if (d === d2) break; }
+      // Studio time (Menominee, MI is on Central time)
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      const wd = D.indexOf(parts.find(p => p.type === 'weekday').value.toLowerCase().slice(0, 3));
+      const now = (+parts.find(p => p.type === 'hour').value % 24) * 60 + +parts.find(p => p.type === 'minute').value;
+      const fmt = mins => { const h = Math.floor(mins / 60), mm = mins % 60; return ((h % 12) || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h >= 12 ? 'pm' : 'am'); };
+      const name = d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d];
+      if (days.includes(wd) && now >= openM && now < closeM) {
+        chip.classList.remove('closed'); txt.textContent = 'Open now · until ' + fmt(closeM);
+      } else {
+        chip.classList.add('closed');
+        let nd = wd, label;
+        if (days.includes(wd) && now < openM) label = 'today';
+        else { for (let k = 1; k <= 7; k++) { nd = (wd + k) % 7; if (days.includes(nd)) break; } label = (nd === (wd + 1) % 7) ? 'tomorrow' : name(nd); }
+        txt.textContent = 'Closed · opens ' + label + ' ' + fmt(openM);
+      }
+      chip.hidden = false;
+    } catch (e) { chip.hidden = true; }
+  }
+  updateOpenChip($('#loc-hours').textContent);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ════════ CONTENT LOADER — pulls content.json and fills the page ════════ */
+  (async function loadContent() {
+    let c;
+    try {
+      const res = await fetch('content.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw 0;
+      c = await res.json();
+    } catch (e) {
+      // content.json unavailable — keep the built-in fallback text
+      $$('.artist-bio-section').forEach(b => setupBio(b.id));
+      return;
+    }
+
+    if (c.hero?.subtext) setText('hero-p', c.hero.subtext);
+
     if (c.about?.paragraphs?.length) {
-      const body = document.getElementById('about-body');
-      if (body) {
-        const existing = body.querySelectorAll('p');
-        c.about.paragraphs.forEach((text, i) => {
-          if (existing[i]) existing[i].textContent = text;
-        });
-      }
+      const body = $('#about-body'), ex = $$('p', body);
+      c.about.paragraphs.forEach((t, i) => {
+        if (ex[i]) ex[i].textContent = t;
+        else { const p = document.createElement('p'); p.className = 'reveal'; p.textContent = t; body.appendChild(p); }
+      });
     }
-
-    // Style tags
     if (c.about?.styles?.length) {
-      const el = document.getElementById('style-tags');
-      if (el) el.innerHTML = c.about.styles.map(s => `<span class="style-tag">${esc(s)}</span>`).join('');
+      $('#style-tags').innerHTML = c.about.styles.map(s => `<span class="style-tag">${esc(s)}</span>`).join('');
+      const run = c.about.styles.map(s => `<span>${esc(s)}</span><span class="dot">✦</span>`).join('');
+      $('#marquee-track').innerHTML = run + run;
     }
+    if (c.about?.closing_body) setText('about-closing-p', c.about.closing_body);
 
-    // About closing
-    if (c.about?.closing_body) set('about-closing-p', c.about.closing_body);
-
-    // FAQ
     if (c.faq?.length) {
-      const list = document.getElementById('faq-list');
-      if (list) {
-        list.innerHTML = c.faq.map(f => `
-          <div class="faq-item">
-            <div class="faq-q"><h4>${esc(f.q)}</h4><span class="faq-icon">+</span></div>
-            <div class="faq-a"><p>${esc(f.a)}</p></div>
-          </div>
-        `).join('');
-        // Re-bind FAQ accordion
-        list.querySelectorAll('.faq-q').forEach(q => {
-          q.addEventListener('click', () => {
-            const item = q.parentElement, open = item.classList.contains('open');
-            list.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-            if (!open) item.classList.add('open');
-          });
-        });
-      }
+      const list = $('#faq-list');
+      list.innerHTML = c.faq.map(f => `<div class="faq-item"><button class="faq-q" aria-expanded="false"><h4>${esc(f.q)}</h4><span class="faq-icon">+</span></button><div class="faq-a"><p>${esc(f.a)}</p></div></div>`).join('');
+      bindFaq(list);
+      // FAQ info for Google search results
+      const ld = document.createElement('script'); ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+      document.head.appendChild(ld);
     }
 
-    // Adam
-    if (c.adam) {
-      const a = c.adam;
-      set('adam-name-h3', a.name);
-      set('adam-title-span', a.title);
-      if (a.bio_paragraphs?.length) {
-        const bio = document.getElementById('adam-bio');
-        if (bio) bio.innerHTML = a.bio_paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
-      }
-      if (a.photos?.length) {
-        const gallery = document.getElementById('adam-gallery');
-        if (gallery) {
-          const cols = a.photos.length > 5 ? 'four-col' : '';
-          gallery.className = 'artist-gallery ' + cols;
-          gallery.innerHTML = a.photos.map(src => `<img src="${esc(src)}" alt="${esc(a.name)} tattoo work" />`).join('');
-        }
-      }
-      const aLink = document.getElementById('adam-gallery-link');
-      if (aLink && a.portfolio_url) { aLink.href = a.portfolio_url; aLink.textContent = a.portfolio_label || a.portfolio_url; }
-      if (a.creds?.length) {
-        const credsEl = document.getElementById('adam-creds');
-        if (credsEl) credsEl.innerHTML = a.creds.map(cr => `<div class="cred">${esc(cr)}</div>`).join('');
-      }
-    }
+    ['adam', 'eric'].forEach(key => {
+      const a = c[key];
+      if (!a) { setupBio(key + '-bio'); return; }
+      setText(key + '-name-h3', a.name); setText(key + '-title-span', a.title);
+      setText('pick-' + key + '-name', a.name);
+      if (a.title) setText('pick-' + key + '-title', a.title.split('·')[0].trim());
+      setupBio(key + '-bio', a.bio_paragraphs?.length ? a.bio_paragraphs : null);
+      const gal = document.getElementById(key + '-gallery');
+      if (gal) { gal.dataset.artist = a.name || gal.dataset.artist; if (a.photos?.length) buildGallery(gal, a.photos, gal.dataset.artist); }
+      const link = document.getElementById(key + '-gallery-link');
+      if (link && a.portfolio_url) { link.href = a.portfolio_url; link.textContent = a.portfolio_label || a.portfolio_url; }
+      if (a.creds?.length) document.getElementById(key + '-creds').innerHTML = a.creds.map(cr => `<div class="cred">${esc(cr)}</div>`).join('');
+      if (key === 'eric' && a.email) { const ce = $('#eric-contact'); ce.href = 'mailto:' + a.email; }
+      const first = (a.name || '').split(' ')[0];
+      if (first) { const cc = document.getElementById(key + '-contact'); if (cc) cc.textContent = `Contact ${first} →`; }
+    });
 
-    // Eric
-    if (c.eric) {
-      const e = c.eric;
-      set('eric-name-h3', e.name);
-      set('eric-title-span', e.title);
-      if (e.bio_paragraphs?.length) {
-        const bio = document.getElementById('eric-bio');
-        if (bio) bio.innerHTML = e.bio_paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
-      }
-      if (e.photos?.length) {
-        const gallery = document.getElementById('eric-gallery');
-        if (gallery) gallery.innerHTML = e.photos.map(src => `<img src="${esc(src)}" alt="${esc(e.name)} tattoo work" onerror="this.src='https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=900&q=85'" />`).join('');
-      }
-      const eLink = document.getElementById('eric-gallery-link');
-      if (eLink && e.portfolio_url) { eLink.href = e.portfolio_url; eLink.textContent = e.portfolio_label || e.portfolio_url; }
-      if (e.creds?.length) {
-        const credsEl = document.getElementById('eric-creds');
-        if (credsEl) credsEl.innerHTML = e.creds.map(cr => `<div class="cred">${esc(cr)}</div>`).join('');
-      }
-    }
-
-    // Location
     if (c.contact) {
       const ct = c.contact;
       if (ct.address_line1 && ct.address_line2) {
-        const addr = document.getElementById('loc-address');
-        if (addr) addr.innerHTML = `${esc(ct.address_line1)}<br>${esc(ct.address_line2)}`;
+        $('#loc-address').innerHTML = `${esc(ct.address_line1)}<br>${esc(ct.address_line2)}`;
+        setText('foot-addr1', ct.address_line1); setText('foot-addr2', ct.address_line2);
+        const q = encodeURIComponent(ct.address_line1 + ', ' + ct.address_line2);
+        $$('.js-directions').forEach(a => a.href = 'https://maps.google.com/?q=' + q);
       }
-      const phoneEl = document.getElementById('loc-phone');
-      if (phoneEl && ct.phone) { phoneEl.textContent = ct.phone; phoneEl.href = 'tel:+1' + ct.phone.replace(/\D/g,''); }
-      const emailEl = document.getElementById('loc-email');
-      if (emailEl && ct.email) { emailEl.textContent = ct.email; emailEl.href = 'mailto:' + ct.email; }
-      const vagaroEl = document.getElementById('loc-vagaro');
-      if (vagaroEl && ct.vagaro) { vagaroEl.href = ct.vagaro; vagaroEl.textContent = ct.vagaro.replace('https://',''); }
+      if (ct.phone) {
+        const tel = 'tel:+1' + ct.phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+        const pe = $('#loc-phone'); pe.textContent = ct.phone; pe.href = tel;
+        $$('.js-phone-link').forEach(a => a.href = tel);
+        $$('.js-phone-text').forEach(a => a.textContent = ct.phone);
+        $$('#aftercare .js-phone-link').forEach(a => a.textContent = ct.phone);
+      }
+      if (ct.email) {
+        const ee = $('#loc-email'); ee.textContent = ct.email; ee.href = 'mailto:' + ct.email;
+        $$('.js-email-link').forEach(a => { a.href = 'mailto:' + ct.email; });
+        $$('.js-email-text, #aftercare .js-email-link').forEach(a => a.textContent = ct.email);
+        $('#adam-contact').href = 'mailto:' + ct.email;
+      }
+      if (ct.vagaro) {
+        $$('.js-vagaro').forEach(a => a.href = ct.vagaro);
+        const ve = $('#loc-vagaro'); ve.href = ct.vagaro; ve.textContent = ct.vagaro.replace(/^https?:\/\/(www\.)?/, '');
+        $('#lbBook').href = ct.vagaro;
+      }
+      if (ct.instagram) { $$('.js-instagram').forEach(a => a.href = ct.instagram); $('#reel-ig').href = ct.instagram; }
+      if (ct.facebook) {
+        $$('.js-facebook').forEach(a => a.href = ct.facebook);
+        $$('.js-facebook-reviews').forEach(a => a.href = ct.facebook.replace(/\/$/, '') + '/reviews');
+      }
     }
-    if (c.hours) {
-      const hoursEl = document.getElementById('loc-hours');
-      if (hoursEl && c.hours.open) hoursEl.innerHTML = `${esc(c.hours.open)}<br>${esc(c.hours.closed || '')}`;
+    if (c.hours?.open) {
+      $('#loc-hours').innerHTML = `${esc(c.hours.open)}<br>${esc(c.hours.closed || '')}`;
+      setText('foot-hours-open', c.hours.open); setText('foot-hours-closed', c.hours.closed);
+      updateOpenChip(c.hours.open);
     }
 
-    // Re-init lightbox after gallery update
-    initLightbox();
-  } catch(e) { /* silently fail — static HTML remains */ }
+    // Optional: real client reviews. Add to content.json as
+    // "reviews": [{ "text": "...", "name": "First L.", "source": "Facebook", "stars": 5 }]
+    if (Array.isArray(c.reviews) && c.reviews.length) {
+      const grid = $('#reviews-grid');
+      grid.innerHTML = c.reviews.slice(0, 6).map((r, i) => `<div class="review-card reveal reveal-delay-${(i % 3) + 1}">${r.stars ? `<div class="review-stars">${'★'.repeat(Math.min(5, +r.stars || 0))}</div>` : ''}<p class="review-text">${esc(r.text)}</p><div class="review-name">${esc(r.name)}</div>${r.source ? `<div class="review-source">${esc(r.source)} Review</div>` : ''}</div>`).join('');
+      grid.hidden = false;
+      $('#reviews-cta').style.marginTop = '1px';
+    }
 
-  function set(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
-  function esc(s) { const d = document.createElement('div'); d.appendChild(document.createTextNode(s||'')); return d.innerHTML; }
+    watchReveals();
+  })();
 })();
 </script>
 </body>

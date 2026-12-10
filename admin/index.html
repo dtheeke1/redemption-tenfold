@@ -559,7 +559,7 @@ let   contentSha = '';
 let   styles = [];
 
 // ── AUTH ──────────────────────────────────────────────────
-const PW_HASH = '8d75ed7cd43c595b4ef0658059f8bda6335ff07a50f2b5c5cf87dd00653a57c8'; // SHA-256 of "Redemption2025"
+const PW_HASH = '8d75ed7cd43c595b4ef0658059f8bda6335ff07a50f2b5c5cf87dd00653a57c8';
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
