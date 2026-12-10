@@ -105,7 +105,7 @@
     .logo-mark { width: 34px; height: 34px; border: 1px solid rgba(201,168,76,0.6); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 0.95rem; letter-spacing: 0.05em; flex-shrink: 0; }
     .logo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); line-height: 1; white-space: nowrap; }
     .nav-links { display: flex; gap: 2.1rem; list-style: none; align-items: center; }
-    .nav-links a { position: relative; color: var(--gold); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; transition: color 0.3s; padding: 0.3rem 0; }
+    .nav-links a { white-space: nowrap; position: relative; color: var(--gold); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; transition: color 0.3s; padding: 0.3rem 0; }
     .nav-links a:not(.nav-book)::after { content: ''; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 0.35s ease; }
     .nav-links a:not(.nav-book):hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
     .nav-links a:hover, .nav-links a.active { color: #fff; }
@@ -402,8 +402,16 @@
     .to-top:hover { background: var(--gold); color: var(--black); }
     .mobile-bar { display: none; }
 
+    @media (max-width: 1440px) {
+      nav, nav.scrolled { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .nav-links { gap: 1.6rem; }
+      .logo-name { font-size: 1.05rem; letter-spacing: 0.3em; }
+    }
+    @media (max-width: 1220px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
     @media (max-width: 1100px) {
-      .nav-links { gap: 1.5rem; }
       .artists-header { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr 1fr; gap: 3rem 0; }
       .steps::before { display: none; }
@@ -1096,7 +1104,7 @@
     const vObs = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { if (vid.preload === 'none') vid.preload = 'auto'; if (!reduceMotion) vid.play().catch(() => {}); }
       else vid.pause();
-    }), { threshold: 0.35 });
+    }), { threshold: 0.2 });
     vObs.observe(vid);
   }
 
