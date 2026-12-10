@@ -536,6 +536,7 @@
       .mobile-bar a.book { background: var(--gold); color: var(--black); font-weight: 600; border-right: none; justify-content: center; flex-direction: row; font-size: 0.66rem; }
     }
 
+    @media (max-height: 760px) { .hero-scroll { display: none; } }
     /* Respect "reduce motion" accessibility setting */
     @media (prefers-reduced-motion: reduce) {
       .wall-track { animation: none !important; }
@@ -1166,13 +1167,13 @@
   /* Hero mode: portfolio wall by default; add #stencil to the address to see the stencil version */
   const heroEl = $('#top'), stencilMode = location.hash === '#stencil';
   heroEl.classList.toggle('wall-mode', !stencilMode);
-  const WALL_DEFAULT = ['adam-p1','eric-1','adam10','eric16','adam-p7','eric-5','adam9','eric-3','adam11','eric6','adam18','eric-4','adam-p3','eric18','adam15','eric13','adam-p6','eric14','adam16','eric20'].map(n => 'images/' + n + (/^eric[678]$/.test(n) ? '.png' : '.jpg'));
+  const WALL_DEFAULT = ['adam-p1', 'eric-1', 'adam10', 'eric16', 'adam-p7', 'eric-5', 'adam9', 'eric-3', 'adam11', 'eric6', 'adam18', 'eric-4', 'adam-p3', 'eric18', 'adam15', 'eric13', 'adam-p6', 'eric14', 'adam16', 'eric20', 'adam-p4', 'eric10', 'adam12', 'eric15', 'adam14', 'eric19', 'adam-p5', 'eric21', 'adam-hero', 'eric22'].map(n => 'images/' + n + (/^eric[678]$/.test(n) ? '.png' : '.jpg'));
   function buildWall(list) {
     const wall = $('#heroWall'); if (!wall || stencilMode) return;
     const cols = 5, per = Array.from({ length: cols }, () => []);
     list.forEach((src, i) => per[i % cols].push(src));
     wall.innerHTML = per.map((imgs, c) => {
-      const html = imgs.map(src => `<img src="${esc(src)}" alt="" loading="${c < 3 ? 'eager' : 'lazy'}" decoding="async" onerror="this.remove()"/>`).join('');
+      const html = imgs.map(src => `<img src="${esc(src)}" alt="" decoding="async" onerror="this.remove()"/>`).join('');
       return `<div class="wall-col${c % 2 ? ' down' : ''}" style="--d:${70 + c * 9}s"><div class="wall-track">${html}${html}</div></div>`;
     }).join('');
   }
