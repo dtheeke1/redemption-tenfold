@@ -6,7 +6,8 @@ Live site: https://redemptiontenfold.com (GitHub Pages, served from the `main` b
 - `index.html` — the whole public page (styles + scripts inline). The text inside it is only a fallback.
 - `content.json` — the real content: hero text, about, styles, hours, contact, FAQ, and each artist (name, title, bio, credentials, portfolio link, photo list). The page loads this file on every visit.
 - `admin/index.html` — browser editor for `content.json` and artist photo uploads. It saves straight to `main` through the GitHub API (password + a GitHub token stored in that browser).
-- `images/` — artist photos, headshots, hero image, and `studio-reel.mp4` (+ poster) for the "Fresh From the Chair" section.
+- `images/` — artist photos, headshots, and `studio-reel.mp4` (+ poster) for the "Fresh From the Chair" section.
+- `images/hero/` — the opening-screen animation ("From Stencil to Skin"). Each piece is a pair: `NAME-stencil.jpg` (gold linework on black) + `NAME-ink.jpg` (the real photo), both 900×1200 and cropped identically. The list of pieces, artist names and style labels is the `PIECES` list in `index.html`. Stencils are generated from the photo (edge detection), not drawn by hand.
 
 ## Rules
 - The repo is PUBLIC. Never commit keys, tokens, passwords, customer info or anything private.
