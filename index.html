@@ -314,12 +314,13 @@
     .review-rec { color: var(--gold); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1.1rem; font-weight: 500; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .review-card { background: var(--panel); padding: 2.75rem 2.5rem; transition: background 0.3s; position: relative; }
-    .review-card::before { content: '\201C'; position: absolute; top: 1rem; right: 1.75rem; font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--gold); opacity: 0.18; line-height: 1; }
     .review-card:hover { background: var(--raised); }
     .review-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 1.25rem; }
-    .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-style: italic; font-weight: 300; line-height: 1.75; color: var(--text); margin-bottom: 1.75rem; }
+    .review-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: normal; font-weight: 400; line-height: 1.55; letter-spacing: 0.005em; color: #e4e0d8; margin-bottom: 1.75rem; text-wrap: pretty; hanging-punctuation: first; }
+    .review-card { display: flex; flex-direction: column; }
+    .review-foot { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid #242424; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
     .review-name { font-size: 0.74rem; font-weight: 500; color: var(--text); letter-spacing: 0.08em; }
-    .review-source { margin-top: 0.4rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .review-source { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .reviews-cta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .reviews-cta > div { background: var(--panel); padding: 3.5rem 3rem; }
     .reviews-cta h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.9rem; line-height: 1.3; margin-bottom: 1rem; }
@@ -1254,7 +1255,7 @@
     // "reviews": [{ "text": "...", "name": "First L.", "source": "Facebook", "stars": 5 }]
     if (Array.isArray(c.reviews) && c.reviews.length) {
       const grid = $('#reviews-grid');
-      grid.innerHTML = c.reviews.slice(0, 6).map((r, i) => `<div class="review-card reveal reveal-delay-${(i % 3) + 1}">${r.stars ? `<div class="review-stars">${'★'.repeat(Math.min(5, +r.stars || 0))}</div>` : '<div class="review-rec">✦ Recommends</div>'}<p class="review-text">${esc(r.text)}</p><div class="review-name">${esc(r.name)}</div>${r.source ? `<div class="review-source">${esc(r.source)} Review</div>` : ''}</div>`).join('');
+      grid.innerHTML = c.reviews.slice(0, 6).map((r, i) => `<div class="review-card reveal reveal-delay-${(i % 3) + 1}">${r.stars ? `<div class="review-stars">${'★'.repeat(Math.min(5, +r.stars || 0))}</div>` : '<div class="review-rec">✦ Recommends</div>'}<p class="review-text">“${esc(r.text)}”</p><div class="review-foot"><div class="review-name">${esc(r.name)}</div>${r.source ? `<div class="review-source">via ${esc(r.source)}</div>` : ''}</div></div>`).join('');
       grid.hidden = false;
       $('#reviews-cta').style.marginTop = '1px';
       if (c.reviews_summary) {
