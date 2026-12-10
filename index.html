@@ -465,7 +465,8 @@
       .hero { display: flex; align-items: flex-end; }
       .hero-art { position: absolute; inset: 0; z-index: 0; margin: 0; height: auto; aspect-ratio: auto; border: none; padding: 0; box-shadow: none; animation-delay: 0s; }
       .hero-art::before, .art-cap, .art-dots, .art-hint { display: none; }
-      .hero.wall-mode { align-items: flex-end; }
+      .hero, .hero.wall-mode { height: auto; min-height: 100vh; min-height: 100svh; align-items: flex-end; }
+      .hero.wall-mode .hero-content { padding-top: calc(var(--nav-h) + 2.5rem); }
       .hero.wall-mode .hero-wall { left: -10%; right: -10%; top: -10%; bottom: 25%; gap: 10px; }
       .wall-track { gap: 10px; }
       .wall-col:nth-child(n+4) { display: none; }
