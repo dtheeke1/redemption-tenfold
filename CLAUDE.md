@@ -1,5 +1,16 @@
 # Redemption TenFold Tattoo — website
 
+A client website David built and maintains for Redemption TenFold Tattoo (Menominee, MI). David is not a programmer; the studio owner is not technical either and edits content himself through the admin page.
+
+## Before you start (every time)
+1. **`git pull` first.** The admin editor saves straight to `main` on GitHub, so the live repo changes without anyone touching David's Mac. Working from a stale copy will overwrite the client's edits.
+2. Read this file, then the relevant section of `index.html` / `content.json` before changing anything.
+
+## How to work with David
+- Explain in plain language, with the reasoning.
+- Never guess when something hasn't been decided (prices, hours, policies, artist details, copy). Ask.
+- Site copy should be articulate and professional. No slang or gimmicks.
+
 Live site: https://redemptiontenfold.com (GitHub Pages, served from the `main` branch, custom domain in `CNAME`).
 
 ## How the site works
@@ -41,3 +52,6 @@ Live site: https://redemptiontenfold.com (GitHub Pages, served from the `main` b
 ## Image notes
 - Large photos (over ~1 MB) slow the page. Keep uploads around 2000px on the long side. iPhone HEIC photos should be exported as JPG first.
 - The page hides any photo listed in `content.json` that fails to load, so a typo in a filename won't show a broken box.
+
+## Open items
+- **Web store.** The owner wants a "Store" tab to sell his own products, which he manages himself (products, prices, payments, sales) with little ongoing work for David. It should look like part of the site but run on its own platform. Platform not chosen yet. Ask David before picking one or spending money.
